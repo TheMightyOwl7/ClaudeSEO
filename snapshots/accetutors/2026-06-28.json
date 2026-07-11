@@ -1,0 +1,464 @@
+{
+  "snapshot_date": "2026-06-28",
+  "site": "accetutors",
+  "domain": "accetutors.co.za",
+  "website_id": "6c7e46f6-fba8-40d3-80fa-79a00cedad07",
+  "captured_at": "2026-06-28T07:58:40.199085+00:00",
+  "is_baseline": true,
+  "windows": {
+    "week_current": {
+      "label": "2026-06-21 \u2013 2026-06-28",
+      "start_date": "2026-06-21",
+      "end_date": "2026-06-28",
+      "start_ms": 1782028720199,
+      "end_ms": 1782633520199,
+      "stats": {
+        "pageviews": 11,
+        "visitors": 5,
+        "visits": 7,
+        "bounces": 5,
+        "totaltime": 135,
+        "comparison": {
+          "pageviews": 22,
+          "visitors": 12,
+          "visits": 13,
+          "bounces": 8,
+          "totaltime": 4013
+        }
+      },
+      "pageviews_daily": [
+        {
+          "date": "2026-06-21",
+          "count": 1
+        },
+        {
+          "date": "2026-06-22",
+          "count": 3
+        },
+        {
+          "date": "2026-06-23",
+          "count": 4
+        },
+        {
+          "date": "2026-06-25",
+          "count": 1
+        },
+        {
+          "date": "2026-06-28",
+          "count": 2
+        }
+      ],
+      "metrics": {
+        "referrer": [
+          {
+            "name": "google.com",
+            "count": 3
+          },
+          {
+            "name": "facebook.com",
+            "count": 1
+          }
+        ],
+        "path": [
+          {
+            "name": "/",
+            "count": 4
+          },
+          {
+            "name": "/#pricing",
+            "count": 2
+          },
+          {
+            "name": "/guides",
+            "count": 1
+          }
+        ],
+        "query": [
+          {
+            "name": "",
+            "count": 4
+          },
+          {
+            "name": "fbclid=IwZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAEeU-FpcKzzpV6NUFg94TiDmnPUk2KwNGsqydcIdnKqE5GUAPsASXTTjPuSqjI_aem_fzc0LDFU0km_3LtZTJzBPA",
+            "count": 1
+          }
+        ],
+        "device": [
+          {
+            "name": "desktop",
+            "count": 2
+          },
+          {
+            "name": "mobile",
+            "count": 2
+          },
+          {
+            "name": "laptop",
+            "count": 1
+          }
+        ],
+        "country": [
+          {
+            "name": "ZA",
+            "count": 4
+          },
+          {
+            "name": "US",
+            "count": 1
+          }
+        ]
+      }
+    },
+    "week_prior": {
+      "label": "2026-06-14 \u2013 2026-06-21",
+      "start_date": "2026-06-14",
+      "end_date": "2026-06-21",
+      "start_ms": 1781423920199,
+      "end_ms": 1782028720199,
+      "stats": {
+        "pageviews": 22,
+        "visitors": 12,
+        "visits": 13,
+        "bounces": 8,
+        "totaltime": 4013,
+        "comparison": {
+          "pageviews": 28,
+          "visitors": 10,
+          "visits": 13,
+          "bounces": 9,
+          "totaltime": 667
+        }
+      },
+      "pageviews_daily": [],
+      "metrics": {
+        "referrer": [
+          {
+            "name": "google.com",
+            "count": 2
+          },
+          {
+            "name": "l.instagram.com",
+            "count": 1
+          }
+        ],
+        "path": [],
+        "query": [],
+        "device": [],
+        "country": []
+      }
+    },
+    "month_current": {
+      "label": "2026-05-29 \u2013 2026-06-28",
+      "start_date": "2026-05-29",
+      "end_date": "2026-06-28",
+      "start_ms": 1780041520199,
+      "end_ms": 1782633520199,
+      "stats": {
+        "pageviews": 85,
+        "visitors": 39,
+        "visits": 48,
+        "bounces": 34,
+        "totaltime": 5873,
+        "comparison": {
+          "pageviews": 77,
+          "visitors": 43,
+          "visits": 48,
+          "bounces": 32,
+          "totaltime": 4721
+        }
+      },
+      "pageviews_daily": [
+        {
+          "date": "2026-05-29",
+          "count": 7
+        },
+        {
+          "date": "2026-05-30",
+          "count": 7
+        },
+        {
+          "date": "2026-05-31",
+          "count": 1
+        },
+        {
+          "date": "2026-06-01",
+          "count": 2
+        },
+        {
+          "date": "2026-06-02",
+          "count": 4
+        },
+        {
+          "date": "2026-06-04",
+          "count": 1
+        },
+        {
+          "date": "2026-06-05",
+          "count": 1
+        },
+        {
+          "date": "2026-06-06",
+          "count": 1
+        },
+        {
+          "date": "2026-06-08",
+          "count": 4
+        },
+        {
+          "date": "2026-06-09",
+          "count": 5
+        },
+        {
+          "date": "2026-06-10",
+          "count": 3
+        },
+        {
+          "date": "2026-06-11",
+          "count": 12
+        },
+        {
+          "date": "2026-06-12",
+          "count": 4
+        },
+        {
+          "date": "2026-06-14",
+          "count": 5
+        },
+        {
+          "date": "2026-06-15",
+          "count": 1
+        },
+        {
+          "date": "2026-06-16",
+          "count": 1
+        },
+        {
+          "date": "2026-06-17",
+          "count": 8
+        },
+        {
+          "date": "2026-06-18",
+          "count": 1
+        },
+        {
+          "date": "2026-06-19",
+          "count": 5
+        },
+        {
+          "date": "2026-06-20",
+          "count": 1
+        },
+        {
+          "date": "2026-06-21",
+          "count": 1
+        },
+        {
+          "date": "2026-06-22",
+          "count": 3
+        },
+        {
+          "date": "2026-06-23",
+          "count": 4
+        },
+        {
+          "date": "2026-06-25",
+          "count": 1
+        },
+        {
+          "date": "2026-06-28",
+          "count": 2
+        }
+      ],
+      "metrics": {
+        "referrer": [
+          {
+            "name": "google.com",
+            "count": 13
+          },
+          {
+            "name": "l.instagram.com",
+            "count": 8
+          },
+          {
+            "name": "facebook.com",
+            "count": 4
+          },
+          {
+            "name": "gemini.google.com",
+            "count": 1
+          }
+        ],
+        "path": [
+          {
+            "name": "/",
+            "count": 34
+          },
+          {
+            "name": "/guides",
+            "count": 10
+          },
+          {
+            "name": "/#pricing",
+            "count": 6
+          },
+          {
+            "name": "/#services",
+            "count": 3
+          },
+          {
+            "name": "/#how-it-works",
+            "count": 2
+          },
+          {
+            "name": "/#contact",
+            "count": 2
+          },
+          {
+            "name": "/guides#about",
+            "count": 1
+          }
+        ],
+        "query": [
+          {
+            "name": "",
+            "count": 27
+          },
+          {
+            "name": "utm_source=chatgpt.com",
+            "count": 2
+          },
+          {
+            "name": "fbclid=IwZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAEeU-FpcKzzpV6NUFg94TiDmnPUk2KwNGsqydcIdnKqE5GUAPsASXTTjPuSqjI_aem_fzc0LDFU0km_3LtZTJzBPA",
+            "count": 1
+          },
+          {
+            "name": "fbclid=IwZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAEeUNv4t0PQxSYaRjkzo42W8l5x9pEE3DnTe3Gt1wrZVRdowrShEv-77ZsBWMk_aem_JJ7yOMiPTLTogwz_qB8VRQ",
+            "count": 1
+          },
+          {
+            "name": "fbclid=IwZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAEern7vF76NFwdUt-qIoWZsPNjKjblf0wt1l1UEKKUUFnrMlPSNVJMU3pPaksc_aem_6807ZY3xnPi90U99KoOwEA",
+            "count": 1
+          },
+          {
+            "name": "utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPMTI0MDI0NTc0Mjg3NDE0AAGnB1-2lY6Sy3O4lMMmXKU27utAUD7atEO8dw_WuyoMbJeI8hCVbvITAEqFphI_aem_6Kne0kkR0Syz1xfRCKyPuQ",
+            "count": 1
+          },
+          {
+            "name": "utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPMTI0MDI0NTc0Mjg3NDE0AAGnpbYl8G-k3U80SpQ6jTPbEA1Qfv0q2lcDK7AxXWEXfCDjZIAf8MBfLU6Sttw_aem_vIyjidcTdd_-L-3nsopSXQ",
+            "count": 1
+          },
+          {
+            "name": "utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPNTY3MDY3MzQzMzUyNDI3AAGnAHhd1f6fz86GDbyyM67mm7ajrZRm2j86gptieZWG5wNcuqmNiaNlBTi5Yro_aem_n7BvTY78HrpT3aIYeDie7A",
+            "count": 1
+          },
+          {
+            "name": "utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPNTY3MDY3MzQzMzUyNDI3AAGnEfteRM_QmffiVK9qZJRfEhtwh8E2TXh3Dx92XFFkc7MynKqsNLHlxtuGhxo_aem_5qTuQhJqZBrlOAPjA1jzAQ",
+            "count": 1
+          },
+          {
+            "name": "utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPNTY3MDY3MzQzMzUyNDI3AAGnYq7ibkEMBzGj9S5XG4peh1EmcdGd7qgipQVQ-s-oxsPjbxDq5rQEzRbfYsE_aem_IL524DT5RO-zOTuVZCKMrg",
+            "count": 1
+          },
+          {
+            "name": "utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPNTY3MDY3MzQzMzUyNDI3AAGncDiLO6A7yVwYoW0uRsAnVCIFQqRQvDU-XWRxl2D3F8_doLai89wfLyH8c8c_aem_gPAfK5L9NJXO9jZyFSvlqA",
+            "count": 1
+          },
+          {
+            "name": "utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPNTY3MDY3MzQzMzUyNDI3AAGndPEsQSXtR9lhQlsRNyzbu5XxhORq1AyVAa3h41oalsGzCyx-_INej3LBxk4_aem_EugjDbl8ct5nEk78lOg5IQ",
+            "count": 1
+          },
+          {
+            "name": "utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPNTY3MDY3MzQzMzUyNDI3AAGnq4CVpYH8NvYXVgptPkd--AGxwOiIHiyyBZ4SAyj7Fa80wiJrGpNkJCcEM58_aem_-4yMCDHUCtjJatfGzmzLrA",
+            "count": 1
+          },
+          {
+            "name": "fbclid=IwZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAEeF0J0Vu6dRGLntEOBDFmsetB3WG08ciLm8NSjpNVn8KBORN31tM6Rp2K6TzM_aem_A5gugRGoaQ7-BaDWZLNNkg",
+            "count": 1
+          }
+        ],
+        "device": [
+          {
+            "name": "mobile",
+            "count": 28
+          },
+          {
+            "name": "laptop",
+            "count": 8
+          },
+          {
+            "name": "desktop",
+            "count": 3
+          }
+        ],
+        "country": [
+          {
+            "name": "ZA",
+            "count": 32
+          },
+          {
+            "name": "US",
+            "count": 5
+          },
+          {
+            "name": "AE",
+            "count": 1
+          },
+          {
+            "name": "TR",
+            "count": 1
+          }
+        ]
+      }
+    },
+    "month_prior": {
+      "label": "2026-04-29 \u2013 2026-05-29",
+      "start_date": "2026-04-29",
+      "end_date": "2026-05-29",
+      "start_ms": 1777449520199,
+      "end_ms": 1780041520199,
+      "stats": {
+        "pageviews": 77,
+        "visitors": 43,
+        "visits": 48,
+        "bounces": 32,
+        "totaltime": 4721,
+        "comparison": {
+          "pageviews": 50,
+          "visitors": 35,
+          "visits": 41,
+          "bounces": 37,
+          "totaltime": 749
+        }
+      },
+      "pageviews_daily": [],
+      "metrics": {
+        "referrer": [
+          {
+            "name": "google.com",
+            "count": 13
+          },
+          {
+            "name": "l.instagram.com",
+            "count": 9
+          },
+          {
+            "name": "facebook.com",
+            "count": 4
+          },
+          {
+            "name": "com.google.android.googlequicksearchbox",
+            "count": 2
+          },
+          {
+            "name": "com.linkedin.android",
+            "count": 1
+          }
+        ],
+        "path": [],
+        "query": [],
+        "device": [],
+        "country": []
+      }
+    }
+  }
+}

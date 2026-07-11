@@ -1,0 +1,28 @@
+# Marketing events log — ClaudeSEO
+# Add an entry whenever you make a change that might affect traffic.
+# Run `python main.py report` after adding events to regenerate reports.
+#
+# Types: seo | social | advertising | content | technical | general
+# Sites: accetutors | verterelabs | all
+
+events:
+  # Uncomment and edit to log events:
+
+  # - date: "2026-07-01"
+  #   site: "accetutors"
+  #   type: "social"
+  #   title: "Started Instagram posting campaign"
+  #   description: "3 posts per week. Link in bio updated to site URL."
+
+  # - date: "2026-07-01"
+  #   site: "accetutors"
+  #   type: "advertising"
+  #   title: "Launched Google Ads campaign"
+  #   description: "R500/month. Targeting: tutoring cape town, maths tutor."
+  #   utm_campaign: "gads_july26"
+
+  # - date: "2026-07-05"
+  #   site: "all"
+  #   type: "seo"
+  #   title: "Fixed meta descriptions across all pages"
+  #   description: "Unique 150-160 char descriptions on home, guides, pricing."

@@ -1,0 +1,266 @@
+{
+  "snapshot_date": "2026-06-28",
+  "site": "verterelabs",
+  "domain": "verterelabs.co.za",
+  "website_id": "48cbd12b-697f-48fd-b321-67f347c9b7d3",
+  "captured_at": "2026-06-28T07:58:55.999832+00:00",
+  "is_baseline": true,
+  "windows": {
+    "week_current": {
+      "label": "2026-06-21 \u2013 2026-06-28",
+      "start_date": "2026-06-21",
+      "end_date": "2026-06-28",
+      "start_ms": 1782028735999,
+      "end_ms": 1782633535999,
+      "stats": {
+        "pageviews": 2,
+        "visitors": 2,
+        "visits": 2,
+        "bounces": 2,
+        "totaltime": 0,
+        "comparison": {
+          "pageviews": 6,
+          "visitors": 5,
+          "visits": 5,
+          "bounces": 4,
+          "totaltime": 23
+        }
+      },
+      "pageviews_daily": [
+        {
+          "date": "2026-06-27",
+          "count": 1
+        },
+        {
+          "date": "2026-06-28",
+          "count": 1
+        }
+      ],
+      "metrics": {
+        "referrer": [],
+        "path": [
+          {
+            "name": "/",
+            "count": 2
+          }
+        ],
+        "query": [
+          {
+            "name": "",
+            "count": 2
+          }
+        ],
+        "device": [
+          {
+            "name": "desktop",
+            "count": 1
+          },
+          {
+            "name": "laptop",
+            "count": 1
+          }
+        ],
+        "country": [
+          {
+            "name": "US",
+            "count": 1
+          },
+          {
+            "name": "ZA",
+            "count": 1
+          }
+        ]
+      }
+    },
+    "week_prior": {
+      "label": "2026-06-14 \u2013 2026-06-21",
+      "start_date": "2026-06-14",
+      "end_date": "2026-06-21",
+      "start_ms": 1781423935999,
+      "end_ms": 1782028735999,
+      "stats": {
+        "pageviews": 6,
+        "visitors": 5,
+        "visits": 5,
+        "bounces": 4,
+        "totaltime": 23,
+        "comparison": {
+          "pageviews": 0,
+          "visitors": 0,
+          "visits": 0,
+          "bounces": 0,
+          "totaltime": 0
+        }
+      },
+      "pageviews_daily": [],
+      "metrics": {
+        "referrer": [
+          {
+            "name": "google.co.za",
+            "count": 1
+          },
+          {
+            "name": "google.com",
+            "count": 1
+          }
+        ],
+        "path": [],
+        "query": [],
+        "device": [],
+        "country": []
+      }
+    },
+    "month_current": {
+      "label": "2026-05-29 \u2013 2026-06-28",
+      "start_date": "2026-05-29",
+      "end_date": "2026-06-28",
+      "start_ms": 1780041535999,
+      "end_ms": 1782633535999,
+      "stats": {
+        "pageviews": 10,
+        "visitors": 9,
+        "visits": 9,
+        "bounces": 8,
+        "totaltime": 23,
+        "comparison": {
+          "pageviews": 7,
+          "visitors": 7,
+          "visits": 7,
+          "bounces": 7,
+          "totaltime": 0
+        }
+      },
+      "pageviews_daily": [
+        {
+          "date": "2026-06-03",
+          "count": 2
+        },
+        {
+          "date": "2026-06-14",
+          "count": 3
+        },
+        {
+          "date": "2026-06-16",
+          "count": 1
+        },
+        {
+          "date": "2026-06-18",
+          "count": 1
+        },
+        {
+          "date": "2026-06-20",
+          "count": 1
+        },
+        {
+          "date": "2026-06-27",
+          "count": 1
+        },
+        {
+          "date": "2026-06-28",
+          "count": 1
+        }
+      ],
+      "metrics": {
+        "referrer": [
+          {
+            "name": "google.co.za",
+            "count": 1
+          },
+          {
+            "name": "google.com",
+            "count": 1
+          }
+        ],
+        "path": [
+          {
+            "name": "/",
+            "count": 9
+          },
+          {
+            "name": "/about",
+            "count": 1
+          }
+        ],
+        "query": [
+          {
+            "name": "",
+            "count": 9
+          }
+        ],
+        "device": [
+          {
+            "name": "laptop",
+            "count": 6
+          },
+          {
+            "name": "mobile",
+            "count": 2
+          },
+          {
+            "name": "desktop",
+            "count": 1
+          }
+        ],
+        "country": [
+          {
+            "name": "ZA",
+            "count": 3
+          },
+          {
+            "name": "DE",
+            "count": 1
+          },
+          {
+            "name": "HU",
+            "count": 1
+          },
+          {
+            "name": "AL",
+            "count": 1
+          },
+          {
+            "name": "NG",
+            "count": 1
+          },
+          {
+            "name": "US",
+            "count": 1
+          },
+          {
+            "name": "MA",
+            "count": 1
+          }
+        ]
+      }
+    },
+    "month_prior": {
+      "label": "2026-04-29 \u2013 2026-05-29",
+      "start_date": "2026-04-29",
+      "end_date": "2026-05-29",
+      "start_ms": 1777449535999,
+      "end_ms": 1780041535999,
+      "stats": {
+        "pageviews": 7,
+        "visitors": 7,
+        "visits": 7,
+        "bounces": 7,
+        "totaltime": 0,
+        "comparison": {
+          "pageviews": 1,
+          "visitors": 1,
+          "visits": 1,
+          "bounces": 1,
+          "totaltime": 0
+        }
+      },
+      "pageviews_daily": [],
+      "metrics": {
+        "referrer": [],
+        "path": [],
+        "query": [],
+        "device": [],
+        "country": []
+      }
+    }
+  }
+}
