@@ -1,69 +1,71 @@
 # Google Search Console — Setup (accetutors first)
 
-This wires **real search-performance data** (queries, clicks, impressions, CTR,
-average position) into the snapshot pipeline — the layer Screaming Frog and Umami
-can't see. Auth is a **service account** (no interactive login), so `main.py run`
-stays fully automated.
+Wires **real search-performance data** (queries, clicks, impressions, CTR, average
+position) into the snapshot pipeline — the layer Screaming Frog and Umami can't see.
+
+**Auth = OAuth user credentials, not a service-account key.** Most Google Workspace
+orgs block downloadable SA keys (`iam.disableServiceAccountKeyCreation`), and user
+OAuth is the more secure alternative Google recommends. Because you already have
+Search Console access under your own account, the pipeline authorises *as you* once
+via a browser, caches a refresh token, and runs headlessly after that. No service
+account, and nothing to add inside Search Console.
 
 ## One-time Google-side setup
 
 1. **Google Cloud project + API**
-   - Go to <https://console.cloud.google.com/> → create/select a project.
-   - APIs & Services → Library → search **"Google Search Console API"** → **Enable**.
+   - <https://console.cloud.google.com/> → create/select a project.
+   - APIs & Services → Library → **"Google Search Console API"** → **Enable**.
 
-2. **Create a service account**
-   - APIs & Services → Credentials → *Create credentials* → *Service account*.
-   - Name it e.g. `claudeseo-gsc`. No roles needed (GSC access is granted inside
-     Search Console, not via IAM). Click *Done*.
-   - Open the service account → *Keys* → *Add key* → *Create new key* → **JSON**.
-   - Save the downloaded file as `gsc-service-account.json` in the repo root
-     (`D:\Projects\ClaudeSEO\`). It is git-ignored (see below).
+2. **OAuth consent screen**
+   - APIs & Services → OAuth consent screen.
+   - User type: **Internal** (available because you're in an org). Internal apps
+     avoid the 7-day "Testing" refresh-token expiry, so the token stays valid.
+   - App name + your email; Save. (No scopes/verification needed for Internal.)
 
-3. **Grant the service account access in Search Console**
-   - Copy the service account email (looks like
-     `claudeseo-gsc@<project>.iam.gserviceaccount.com`).
-   - Go to <https://search.google.com/search-console> → select the **accetutors**
-     property → *Settings* → *Users and permissions* → *Add user*.
-   - Paste the email, permission **Full** (or Restricted — read is enough), *Add*.
+3. **Create the OAuth client**
+   - APIs & Services → Credentials → *Create credentials* → *OAuth client ID*.
+   - Application type: **Desktop app**. Create.
+   - Download the JSON → save as `client_secret.json` in the repo root
+     (`D:\Projects\ClaudeSEO\`). It is git-ignored.
 
-That's it. Repeat step 3 for verterelabs whenever you get access there.
+That's the entire Google side — no service account, no Search Console user changes.
 
-## Repo-side config
-
-Add to `.env` (only if you didn't use the default filename/location):
-
-```
-GSC_CREDENTIALS_FILE=gsc-service-account.json
-```
-
-Confirm the property strings in `pipeline/gsc_client.py` → `GSC_PROPERTIES` match how each
-property is verified in Search Console:
-- **Domain property** (covers all subdomains/protocols): `sc-domain:accetutors.co.za`
-- **URL-prefix property**: `https://accetutors.co.za/`  ← use this form instead if
-  that's how it's verified.
-
-## Install & verify
+## Authorise + verify (one time, opens a browser)
 
 ```bash
 pip install -r requirements.txt
 
-# Sanity check: list properties the service account can see.
-python -c "import sys; sys.path.insert(0,'pipeline'); from gsc_client import GSCClient; print(GSCClient().list_sites())"
+python pipeline/gsc_client.py auth
 ```
 
-If that prints `['sc-domain:accetutors.co.za', ...]`, you're connected. Then:
+A browser opens → sign in with the Google account that has accetutors in Search
+Console → allow. A `gsc-token.json` (git-ignored) is written and the script prints
+the properties you can access, e.g. `sc-domain:accetutors.co.za`. Done.
+
+## Config check
+
+Confirm the property strings in `pipeline/gsc_client.py` → `GSC_PROPERTIES` match how
+each property is verified in Search Console:
+- **Domain property** (covers all subdomains/protocols): `sc-domain:accetutors.co.za`
+- **URL-prefix property**: `https://accetutors.co.za/`  ← use this form if that's how
+  it's verified instead.
+
+## Run
 
 ```bash
 python pipeline/main.py snapshot --site accetutors
 ```
 
-The snapshot JSON will now contain a `gsc` block per window (`week_current`,
-`month_current`) with top queries, top pages, and device/country splits. If GSC
-isn't configured, the pipeline prints a skip notice and runs Umami-only as before.
+Snapshots now carry a `gsc` block per window (`week_current`, `month_current`) with
+top queries, top pages, and device/country splits. If auth isn't done yet, the
+pipeline prints `GSC skipped — …` and runs Umami-only (never pops a browser mid-run).
 
 ## Notes
 
-- **Data lag:** GSC data is ~2–3 days behind. The most recent day or two of a
-  window may show zero — that's expected, not a bug.
-- **Security:** `gsc-service-account.json` is a credential. It's added to
-  `.gitignore` — never commit it.
+- **Data lag:** GSC data is ~2–3 days behind; the most recent day or two of a window
+  may read zero. Expected, not a bug.
+- **Token longevity:** with an **Internal** consent screen the refresh token doesn't
+  expire on a schedule. If it's ever revoked, just re-run `python pipeline/gsc_client.py auth`.
+- **Secrets:** `client_secret.json` and `gsc-token.json` are both git-ignored — never commit them.
+- **No-code alternative:** `gcloud auth application-default login --scopes=https://www.googleapis.com/auth/webmasters.readonly,https://www.googleapis.com/auth/cloud-platform`
+  also works (ADC) if you prefer the gcloud CLI over an OAuth client — but the flow above is self-contained.

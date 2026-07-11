@@ -1,17 +1,24 @@
 """Google Search Console client — mirrors umami_client.py.
 
-Auth: service account (no interactive OAuth). Create a service account in Google
-Cloud, enable the Search Console API, download its JSON key, and add the service
-account's email as a user on each Search Console property. See GSC-SETUP.md.
+Auth: OAuth user credentials (NOT a service-account key — many orgs block key
+creation via the iam.disableServiceAccountKeyCreation policy, and user OAuth is
+the more secure alternative Google recommends).
 
-Env vars (.env):
-  GSC_CREDENTIALS_FILE   path to the service-account JSON key (default: gsc-service-account.json)
+Because you already have Search Console access under your own Google account, the
+pipeline authorises *as you* once via a browser consent, caches a refresh token
+in gsc-token.json, and reuses it headlessly thereafter. No service account, and
+nothing extra to add in Search Console. See GSC-SETUP.md.
 
-GSC property per site is resolved from GSC_PROPERTIES below. Domain properties use
-the "sc-domain:" prefix; URL-prefix properties use the full "https://…/" form.
+Files (repo root, both git-ignored):
+  client_secret.json   OAuth client (Desktop app) downloaded from Google Cloud
+  gsc-token.json       cached refresh token, created on first authorisation
+
+Override locations via .env: GSC_CLIENT_SECRET, GSC_TOKEN_FILE.
 """
 import os
-from google.oauth2 import service_account
+from google.auth.transport.requests import Request
+from google.oauth2.credentials import Credentials
+from google_auth_oauthlib.flow import InstalledAppFlow
 from googleapiclient.discovery import build
 from dotenv import load_dotenv
 import paths
@@ -19,8 +26,8 @@ import paths
 load_dotenv()
 
 SCOPES = ["https://www.googleapis.com/auth/webmasters.readonly"]
-# default key location is the repo root; override with an absolute path in .env
-CREDENTIALS_FILE = os.getenv("GSC_CREDENTIALS_FILE") or os.path.join(paths.ROOT, "gsc-service-account.json")
+CLIENT_SECRET_FILE = os.getenv("GSC_CLIENT_SECRET") or os.path.join(paths.ROOT, "client_secret.json")
+TOKEN_FILE = os.getenv("GSC_TOKEN_FILE") or os.path.join(paths.ROOT, "gsc-token.json")
 
 # site_key -> Search Console property. Override the form (sc-domain: vs URL-prefix)
 # to match exactly how the property is verified in Search Console.
@@ -30,16 +37,57 @@ GSC_PROPERTIES = {
 }
 
 
-class GSCClient:
-    def __init__(self, credentials_file=None):
-        creds = service_account.Credentials.from_service_account_file(
-            credentials_file or CREDENTIALS_FILE, scopes=SCOPES
+class GSCAuthError(RuntimeError):
+    """Raised when no usable token exists and interactive consent is required."""
+
+
+def _save(creds):
+    with open(TOKEN_FILE, "w", encoding="utf-8") as f:
+        f.write(creds.to_json())
+
+
+def load_credentials(interactive=False):
+    """Return valid OAuth credentials.
+
+    Normal pipeline runs pass interactive=False: an existing token is refreshed
+    silently, but if none exists we raise instead of popping a browser mid-run.
+    The one-time authorisation (interactive=True) is done via `python
+    pipeline/gsc_client.py auth`.
+    """
+    creds = None
+    if os.path.exists(TOKEN_FILE):
+        creds = Credentials.from_authorized_user_file(TOKEN_FILE, SCOPES)
+
+    if creds and creds.valid:
+        return creds
+
+    if creds and creds.expired and creds.refresh_token:
+        try:
+            creds.refresh(Request())
+            _save(creds)
+            return creds
+        except Exception:
+            creds = None  # refresh token revoked/expired — fall through
+
+    if not interactive:
+        raise GSCAuthError(
+            "No valid GSC token. Run: python pipeline/gsc_client.py auth"
         )
+
+    flow = InstalledAppFlow.from_client_secrets_file(CLIENT_SECRET_FILE, SCOPES)
+    creds = flow.run_local_server(port=0)
+    _save(creds)
+    return creds
+
+
+class GSCClient:
+    def __init__(self, interactive=False):
+        creds = load_credentials(interactive=interactive)
         # cache_discovery=False avoids a noisy warning and a file-cache dependency
         self.service = build("searchconsole", "v1", credentials=creds, cache_discovery=False)
 
     def list_sites(self):
-        """Properties this service account can access — use to verify setup."""
+        """Properties this account can access — use to verify setup."""
         resp = self.service.sites().list().execute()
         return [s.get("siteUrl") for s in resp.get("siteEntry", [])]
 
@@ -66,3 +114,12 @@ class GSCClient:
             row["position"] = round(r.get("position", 0), 1)
             rows.append(row)
         return rows
+
+
+if __name__ == "__main__":
+    # One-time authorisation + verification: `python pipeline/gsc_client.py auth`
+    print("Authorising with Google (a browser window will open)...")
+    client = GSCClient(interactive=True)
+    print("Authorised. Properties this account can access:")
+    for s in client.list_sites():
+        print(f"  {s}")

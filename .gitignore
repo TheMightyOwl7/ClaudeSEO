@@ -1,4 +1,6 @@
 .env
 gsc-service-account.json
+client_secret.json
+gsc-token.json
 __pycache__/
 *.pyc

@@ -21,11 +21,11 @@ def init_gsc():
     if GSCClient is None:
         return None
     try:
-        client = GSCClient()
-        client.list_sites()  # cheap call that fails fast on bad/missing creds
+        client = GSCClient()  # interactive=False: refreshes silently, never pops a browser
+        client.list_sites()   # cheap call that fails fast on bad/missing creds
         return client
     except Exception as e:
-        print(f"  GSC not configured ({type(e).__name__}) — skipping search-performance layer")
+        print(f"  GSC skipped — {e}")
         return None
 
 
