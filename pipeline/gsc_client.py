@@ -14,11 +14,13 @@ import os
 from google.oauth2 import service_account
 from googleapiclient.discovery import build
 from dotenv import load_dotenv
+import paths
 
 load_dotenv()
 
 SCOPES = ["https://www.googleapis.com/auth/webmasters.readonly"]
-CREDENTIALS_FILE = os.getenv("GSC_CREDENTIALS_FILE", "gsc-service-account.json")
+# default key location is the repo root; override with an absolute path in .env
+CREDENTIALS_FILE = os.getenv("GSC_CREDENTIALS_FILE") or os.path.join(paths.ROOT, "gsc-service-account.json")
 
 # site_key -> Search Console property. Override the form (sc-domain: vs URL-prefix)
 # to match exactly how the property is verified in Search Console.

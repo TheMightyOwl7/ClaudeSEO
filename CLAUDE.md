@@ -1,47 +1,72 @@
 # ClaudeSEO — SEO & Website Analytics
 
-SEO analysis and website health tracking for Vertere Labs client sites, powered by Screaming Frog MCP.
+SEO analysis and website health tracking for Vertere Labs client sites. Two
+complementary workflows feed one consistent per-site structure:
+
+1. **Analytics pipeline** (Python) — pulls traffic (Umami) + search performance
+   (Google Search Console) into dated snapshots, then renders Markdown/HTML
+   reports. This is the "what's actually happening in search & on-site" layer.
+2. **Technical audits** (Screaming Frog) — crawl exports (CSV) analysed into
+   audit write-ups. This is the "can Google crawl & understand it" layer.
+
+SF covers on-site technical/on-page only. GSC + analytics cover the rest
+(rankings, indexation, backlinks, field CWV, behaviour). See `README.md` for the
+full mental model.
 
 ## Sites
 
-| Directory | Site | Purpose |
-|-----------|------|---------|
-| `accetutors/` | https://accetutors.co.za/ | Tutoring company client site |
-| `verterelabs/` | https://verterelabs.co.za/ | Vertere Labs company site |
+| Site key | URL | GSC access | Notes |
+|----------|-----|-----------|-------|
+| `accetutors`  | https://accetutors.co.za/  | ✅ yes | Tutoring client; local-intent business |
+| `verterelabs` | https://verterelabs.co.za/ | ❌ not yet | Vertere Labs company site |
+| `packx`       | (client)                   | ❌ no  | SF audit only + competitor benchmarks (Didget, FlexWeb) |
 
 ## Directory Structure
 
 ```
-{site}/
-  crawls/     # Screaming Frog crawl exports (CSV/XLSX)
-  reports/    # Generated analysis reports (Markdown)
-  config/     # SF config files (.seospiderconfig) per site
+pipeline/            # Python: main, snapshot, report, html_report, clients, paths
+config/              # events.yaml (marketing events for report annotation)
+sites/
+  {site}/
+    analytics/
+      snapshots/     # dated Umami+GSC snapshots (*.json) — pipeline output
+      reports/       # generated Markdown + HTML reports
+    crawls/          # Screaming Frog CSV exports, foldered by crawl date
+    audits/          # SF audit write-ups (Markdown), session notes
+    competitors/     # (packx) per-competitor SF exports
+    seo-config/      # SF config files (.seospiderconfig)
+_archive/            # superseded/orphan files (analyse.py, FindCreative)
 ```
 
-## Screaming Frog MCP Setup
+Paths in the pipeline are anchored to the repo root via `pipeline/paths.py`, so
+commands run from the repo root regardless of the working directory.
 
-Requires **Screaming Frog SEO Spider v24.0+** (MCP introduced in v24).
+## Analytics Pipeline
 
-Install path: `D:\Program Files\Screaming Frog SEO Spider\`
+```bash
+pip install -r requirements.txt
 
-**Claude Code setup:** Settings → Extensions → add "Screaming Frog SEO Spider" MCP extension.
+python pipeline/main.py run    --site accetutors   # snapshot + md + html
+python pipeline/main.py snapshot --site accetutors  # pull data only
+python pipeline/main.py report   --site accetutors  # md from latest snapshot
+python pipeline/main.py html     --site accetutors  # html dashboard
+# omit --site to process all sites
+```
 
-**Key constraint:** The SF GUI must be **open** for the MCP server to run (free tier uses GUI-attached HTTP mode on port 11435). Headless/CLI mode requires a paid licence.
+- **Umami** creds: `.env` (`UMAMI_URL/USERNAME/PASSWORD`).
+- **GSC** search-performance layer is optional and auto-detected. Setup steps in
+  `GSC-SETUP.md`. If unconfigured, the pipeline logs a skip and runs Umami-only.
 
-## Workflow
+## Screaming Frog (technical audits)
 
-1. Run crawl via MCP tools against the target site URL
-2. Export reports to `{site}/crawls/`
-3. Analyse and generate summary report to `{site}/reports/`
-4. Track issues over time by comparing crawl exports
+Requires **Screaming Frog SEO Spider v24.0+** (MCP introduced in v24), installed
+at `D:\Program Files\Screaming Frog SEO Spider\`. Add the MCP extension via
+Settings → Extensions.
 
-## Common SEO Checks
+**Constraint:** the SF GUI must be **open** for the MCP server (free tier uses
+GUI-attached HTTP mode on port 11435). Headless/CLI needs a paid licence.
 
-- Broken links (4xx/5xx)
-- Missing/duplicate meta titles and descriptions
-- Missing H1s or duplicate H1s
-- Redirect chains
-- Page speed / Core Web Vitals signals
-- Canonical issues
-- Images missing alt text
-- Sitemap coverage vs crawled URLs
+Workflow: crawl the target → export CSVs to `sites/{site}/crawls/{date}/` →
+analyse into `sites/{site}/audits/`. Common checks: broken links (4xx/5xx),
+missing/duplicate titles & descriptions, missing/duplicate H1s, redirect chains,
+CWV signals, canonicals, image alt text, sitemap coverage.

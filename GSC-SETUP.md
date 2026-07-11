@@ -36,7 +36,7 @@ Add to `.env` (only if you didn't use the default filename/location):
 GSC_CREDENTIALS_FILE=gsc-service-account.json
 ```
 
-Confirm the property strings in `gsc_client.py` → `GSC_PROPERTIES` match how each
+Confirm the property strings in `pipeline/gsc_client.py` → `GSC_PROPERTIES` match how each
 property is verified in Search Console:
 - **Domain property** (covers all subdomains/protocols): `sc-domain:accetutors.co.za`
 - **URL-prefix property**: `https://accetutors.co.za/`  ← use this form instead if
@@ -48,13 +48,13 @@ property is verified in Search Console:
 pip install -r requirements.txt
 
 # Sanity check: list properties the service account can see.
-python -c "from gsc_client import GSCClient; print(GSCClient().list_sites())"
+python -c "import sys; sys.path.insert(0,'pipeline'); from gsc_client import GSCClient; print(GSCClient().list_sites())"
 ```
 
 If that prints `['sc-domain:accetutors.co.za', ...]`, you're connected. Then:
 
 ```bash
-python main.py snapshot --site accetutors
+python pipeline/main.py snapshot --site accetutors
 ```
 
 The snapshot JSON will now contain a `gsc` block per window (`week_current`,

@@ -4,6 +4,7 @@ import glob
 import argparse
 from datetime import datetime, timezone
 from urllib.parse import parse_qs
+import paths
 
 try:
     import yaml
@@ -122,7 +123,7 @@ def load_events(site_key):
     if not HAS_YAML:
         return []
     try:
-        with open("events.yaml", "r", encoding="utf-8") as f:
+        with open(paths.events_file(), "r", encoding="utf-8") as f:
             data = yaml.safe_load(f) or {}
         return [e for e in (data.get("events") or []) if e.get("site") in (site_key, "all")]
     except FileNotFoundError:
@@ -134,7 +135,7 @@ def filter_events(events, start, end):
 
 
 def load_all_snapshots(site_key):
-    files = sorted(glob.glob(os.path.join("snapshots", site_key, "*.json")))
+    files = sorted(glob.glob(os.path.join(paths.snapshots_dir(site_key), "*.json")))
     result = []
     for f in files:
         with open(f, "r", encoding="utf-8") as fp:
@@ -353,7 +354,7 @@ def render_report(snapshot, events):
         L.append("")
 
     # ── Footer ────────────────────────────────────────────────────────────────
-    snap_path = os.path.join("snapshots", site_key, f"{snap_date}.json")
+    snap_path = os.path.join(paths.snapshots_dir(site_key), f"{snap_date}.json")
     L += [
         "---",
         f"*Generated: {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')} | Snapshot: {snap_path}*",
@@ -363,14 +364,14 @@ def render_report(snapshot, events):
 
 
 def generate_report(site_key, snapshot_date=None):
-    snap_dir = os.path.join("snapshots", site_key)
+    snap_dir = paths.snapshots_dir(site_key)
 
     if snapshot_date:
         snap_path = os.path.join(snap_dir, f"{snapshot_date}.json")
     else:
         files = sorted(glob.glob(os.path.join(snap_dir, "*.json")))
         if not files:
-            print(f"  No snapshots found for {site_key} — run: python main.py snapshot")
+            print(f"  No snapshots found for {site_key} — run: python pipeline/main.py snapshot")
             return None
         snap_path = files[-1]
 
@@ -380,7 +381,7 @@ def generate_report(site_key, snapshot_date=None):
     events = load_events(site_key)
     md = render_report(snapshot, events)
 
-    report_dir = os.path.join(site_key, "reports")
+    report_dir = paths.reports_dir(site_key)
     os.makedirs(report_dir, exist_ok=True)
     report_path = os.path.join(report_dir, f"{snapshot['snapshot_date']}.md")
 

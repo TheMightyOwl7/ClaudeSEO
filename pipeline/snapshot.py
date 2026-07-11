@@ -3,6 +3,7 @@ import json
 import argparse
 from datetime import datetime, timedelta, timezone
 from umami_client import UmamiClient
+import paths
 
 try:
     from gsc_client import GSCClient, GSC_PROPERTIES
@@ -122,7 +123,7 @@ def take_snapshot(client, website_list, site_key, ref=None, gsc_client=None):
     windows = compute_windows(ref)
     gsc_property = GSC_PROPERTIES.get(site_key) if gsc_client else None
 
-    snap_dir = os.path.join("snapshots", site_key)
+    snap_dir = paths.snapshots_dir(site_key)
     os.makedirs(snap_dir, exist_ok=True)
     existing = [f for f in os.listdir(snap_dir) if f.endswith(".json")]
 

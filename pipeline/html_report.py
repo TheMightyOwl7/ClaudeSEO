@@ -4,6 +4,7 @@ import glob
 import argparse
 from datetime import datetime, timezone
 from html import escape
+import paths
 
 from report import (
     classify_referrer, attribute_channels, organic_share,
@@ -549,10 +550,10 @@ def placeholder_content(platform):
 # ── Main generator ────────────────────────────────────────────────────────────
 
 def generate_html(site_key, snapshot_date=None):
-    snap_dir = os.path.join("snapshots", site_key)
+    snap_dir = paths.snapshots_dir(site_key)
     files = sorted(glob.glob(os.path.join(snap_dir, "*.json")))
     if not files:
-        print(f"  No snapshots found for {site_key} — run: python main.py snapshot")
+        print(f"  No snapshots found for {site_key} — run: python pipeline/main.py snapshot")
         return None
 
     snap_path = os.path.join(snap_dir, f"{snapshot_date}.json") if snapshot_date else files[-1]
@@ -629,7 +630,7 @@ def generate_html(site_key, snapshot_date=None):
         trend_section=build_trend_section(all_snaps),
     )
 
-    report_dir = os.path.join(site_key, "reports")
+    report_dir = paths.reports_dir(site_key)
     os.makedirs(report_dir, exist_ok=True)
     out_path = os.path.join(report_dir, f"{snapshot['snapshot_date']}.html")
     with open(out_path, "w", encoding="utf-8") as f:
