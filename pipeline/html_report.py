@@ -60,6 +60,133 @@ def bar_html(value, max_value, color="bg-indigo-500"):
     return f'<div class="h-1.5 rounded-full bg-slate-100 mt-1"><div class="h-1.5 rounded-full {color}" style="width:{pct}%"></div></div>'
 
 
+def pos_delta_html(cur, prior):
+    """Position delta badge — lower position number = better ranking."""
+    if cur is None or prior is None:
+        return '<span class="text-slate-400 text-xs">—</span>'
+    diff = round(cur - prior, 1)
+    if diff == 0:
+        return '<span class="text-slate-400 text-xs">±0.0</span>'
+    better = diff < 0
+    cls = "text-emerald-600" if better else "text-red-500"
+    arrow = "↓" if diff < 0 else "↑"
+    sign = "" if diff < 0 else "+"
+    return f'<span class="{cls} text-xs font-medium">{arrow} {sign}{diff:.1f} pos MoM</span>'
+
+
+def _gpos(p):
+    return f"{p:.1f}" if p else "—"
+
+
+def _gctr(c):
+    return f"{c * 100:.2f}%" if c is not None else "—"
+
+
+def build_gsc_section(wc, wp, mc, mp):
+    """Search Console block: KPI cards + top queries + ranking opportunities + top pages.
+    Returns '' when GSC isn't connected, so the section vanishes cleanly."""
+    def gsc(w):
+        return w.get("gsc") or {}
+
+    if not gsc(wc) and not gsc(mc):
+        return ""
+
+    def tot(w):
+        return gsc(w).get("totals") or {}
+
+    mct, mpt = tot(mc), tot(mp)
+    clicks, imps = mct.get("clicks", 0), mct.get("impressions", 0)
+    ctr, pos = mct.get("ctr"), mct.get("position")
+
+    kpis = f'''
+  <div class="grid grid-cols-4 gap-6">
+    <div class="bg-white rounded-xl border border-slate-200 p-6">
+      <p class="text-xs font-medium text-slate-500 uppercase tracking-wide">Search Clicks</p>
+      <p class="text-3xl font-bold text-slate-800 mt-1">{clicks:,}</p>
+      {delta_html(clicks, mpt.get("clicks", 0))}
+    </div>
+    <div class="bg-white rounded-xl border border-slate-200 p-6">
+      <p class="text-xs font-medium text-slate-500 uppercase tracking-wide">Impressions</p>
+      <p class="text-3xl font-bold text-slate-800 mt-1">{imps:,}</p>
+      {delta_html(imps, mpt.get("impressions", 0))}
+    </div>
+    <div class="bg-white rounded-xl border border-slate-200 p-6">
+      <p class="text-xs font-medium text-slate-500 uppercase tracking-wide">Avg CTR</p>
+      <p class="text-3xl font-bold text-slate-800 mt-1">{_gctr(ctr)}</p>
+      {delta_pp_html(ctr * 100 if ctr is not None else None, mpt.get("ctr") * 100 if mpt.get("ctr") is not None else None)}
+    </div>
+    <div class="bg-white rounded-xl border border-slate-200 p-6">
+      <p class="text-xs font-medium text-slate-500 uppercase tracking-wide">Avg Position</p>
+      <p class="text-3xl font-bold text-slate-800 mt-1">{_gpos(pos)}</p>
+      {pos_delta_html(pos, mpt.get("position"))}
+    </div>
+  </div>'''
+
+    queries = sorted(gsc(mc).get("query", []), key=lambda r: r["impressions"], reverse=True)
+    q_rows = "".join(
+        f'<tr class="border-b border-slate-100"><td class="py-2 pr-3 text-slate-700">{escape(r["query"])}</td>'
+        f'<td class="py-2 px-2 text-right tabular-nums">{r["impressions"]:,}</td>'
+        f'<td class="py-2 px-2 text-right tabular-nums">{r["clicks"]:,}</td>'
+        f'<td class="py-2 pl-2 text-right tabular-nums">{_gpos(r["position"])}</td></tr>'
+        for r in queries[:12]
+    ) or '<tr><td class="py-3 text-slate-400 text-sm" colspan="4">No query data yet — GSC needs a few days.</td></tr>'
+
+    opps = sorted(
+        [r for r in queries if r["position"] and r["position"] > 10 and r["impressions"] >= 3],
+        key=lambda r: r["impressions"], reverse=True,
+    )
+    o_rows = "".join(
+        f'<tr class="border-b border-slate-100"><td class="py-2 pr-3 text-slate-700">{escape(r["query"])}</td>'
+        f'<td class="py-2 px-2 text-right tabular-nums">{r["impressions"]:,}</td>'
+        f'<td class="py-2 pl-2 text-right tabular-nums text-amber-600">{_gpos(r["position"])}</td></tr>'
+        for r in opps[:12]
+    ) or '<tr><td class="py-3 text-slate-400 text-sm" colspan="3">None flagged this window.</td></tr>'
+
+    pages = sorted(gsc(mc).get("page", []), key=lambda r: (r["clicks"], r["impressions"]), reverse=True)
+    p_rows = "".join(
+        f'<tr class="border-b border-slate-100"><td class="py-2 pr-3 text-slate-700 truncate max-w-xs">{escape(r["page"])}</td>'
+        f'<td class="py-2 px-2 text-right tabular-nums">{r["clicks"]:,}</td>'
+        f'<td class="py-2 px-2 text-right tabular-nums">{r["impressions"]:,}</td>'
+        f'<td class="py-2 px-2 text-right tabular-nums">{_gctr(r["ctr"])}</td>'
+        f'<td class="py-2 pl-2 text-right tabular-nums">{_gpos(r["position"])}</td></tr>'
+        for r in pages[:10]
+    ) or '<tr><td class="py-3 text-slate-400 text-sm" colspan="5">No page data yet.</td></tr>'
+
+    return f'''
+  <!-- Section: Search Performance (Google Search Console) -->
+  <div class="flex items-center gap-3 pt-2">
+    <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+      <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+    </div>
+    <h2 class="text-lg font-semibold text-slate-700">Search Performance <span class="text-sm font-normal text-slate-400">· Google Search Console</span></h2>
+  </div>
+{kpis}
+  <p class="text-xs text-slate-400 -mt-2">Position: lower is better (1 = top of page 1, ~10 = bottom of page 1). Deltas are month-over-month.</p>
+
+  <div class="grid grid-cols-2 gap-6">
+    <div class="bg-white rounded-xl border border-slate-200 p-6">
+      <h3 class="font-semibold text-slate-700 mb-3">Top Queries</h3>
+      <table class="w-full text-sm"><thead><tr class="text-xs text-slate-400 uppercase tracking-wide border-b border-slate-200">
+        <th class="text-left font-medium pb-2">Query</th><th class="text-right font-medium pb-2 px-2">Impr.</th><th class="text-right font-medium pb-2 px-2">Clicks</th><th class="text-right font-medium pb-2">Pos.</th>
+      </tr></thead><tbody>{q_rows}</tbody></table>
+    </div>
+    <div class="bg-white rounded-xl border border-slate-200 p-6">
+      <h3 class="font-semibold text-slate-700 mb-1">Opportunities</h3>
+      <p class="text-xs text-slate-400 mb-3">Seen but ranking page 2+ (pos &gt; 10) — biggest upside from content.</p>
+      <table class="w-full text-sm"><thead><tr class="text-xs text-slate-400 uppercase tracking-wide border-b border-slate-200">
+        <th class="text-left font-medium pb-2">Query</th><th class="text-right font-medium pb-2 px-2">Impr.</th><th class="text-right font-medium pb-2">Pos.</th>
+      </tr></thead><tbody>{o_rows}</tbody></table>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-xl border border-slate-200 p-6">
+    <h3 class="font-semibold text-slate-700 mb-3">Top Pages by Search</h3>
+    <table class="w-full text-sm"><thead><tr class="text-xs text-slate-400 uppercase tracking-wide border-b border-slate-200">
+      <th class="text-left font-medium pb-2">Page</th><th class="text-right font-medium pb-2 px-2">Clicks</th><th class="text-right font-medium pb-2 px-2">Impr.</th><th class="text-right font-medium pb-2 px-2">CTR</th><th class="text-right font-medium pb-2">Pos.</th>
+    </tr></thead><tbody>{p_rows}</tbody></table>
+  </div>'''
+
+
 def social_placeholder(platform):
     return f'''
         <div class="text-center py-4">
@@ -180,6 +307,7 @@ HTML_TEMPLATE = """\
 
   <!-- UTM campaigns (shown only if data exists) -->
 {utm_section}
+{gsc_section}
 
   <!-- Section: Social Media -->
   <div class="flex items-center gap-3 pt-2">
@@ -563,6 +691,8 @@ def generate_html(site_key, snapshot_date=None):
     all_snaps = load_all_snapshots(site_key)
     events = load_events(site_key)
 
+    wc = snapshot["windows"]["week_current"]
+    wp = snapshot["windows"]["week_prior"]
     mc = snapshot["windows"]["month_current"]
     mp = snapshot["windows"]["month_prior"]
     mc_s, mp_s = mc["stats"], mp["stats"]
@@ -628,6 +758,7 @@ def generate_html(site_key, snapshot_date=None):
 
         events_section=build_events_section(events, mc),
         trend_section=build_trend_section(all_snaps),
+        gsc_section=build_gsc_section(wc, wp, mc, mp),
     )
 
     report_dir = paths.reports_dir(site_key)

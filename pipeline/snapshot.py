@@ -65,10 +65,13 @@ def normalise_metrics(raw):
 
 
 def fetch_gsc_window(gsc_client, gsc_property, window):
-    """Search Console performance for a window: top queries, pages, plus device/country splits."""
+    """Search Console performance for a window: aggregate totals, top queries, pages,
+    plus device/country splits. Empty dimensions = one aggregate total row."""
     sd, ed = window["start_date"], window["end_date"]
+    totals = gsc_client.search_analytics(gsc_property, sd, ed, [], row_limit=1)
     return {
         "property": gsc_property,
+        "totals":  totals[0] if totals else None,
         "query":   gsc_client.search_analytics(gsc_property, sd, ed, ["query"],   row_limit=100),
         "page":    gsc_client.search_analytics(gsc_property, sd, ed, ["page"],    row_limit=100),
         "device":  gsc_client.search_analytics(gsc_property, sd, ed, ["device"],  row_limit=5),
@@ -130,11 +133,11 @@ def take_snapshot(client, website_list, site_key, ref=None, gsc_client=None):
     print(f"  week_current  ({windows['week_current']['label']})...")
     week_current = fetch_window(client, website_id, windows["week_current"], full=True, gsc_client=gsc_client, gsc_property=gsc_property)
     print(f"  week_prior    ({windows['week_prior']['label']})...")
-    week_prior = fetch_window(client, website_id, windows["week_prior"], full=False)
+    week_prior = fetch_window(client, website_id, windows["week_prior"], full=False, gsc_client=gsc_client, gsc_property=gsc_property)
     print(f"  month_current ({windows['month_current']['label']})...")
     month_current = fetch_window(client, website_id, windows["month_current"], full=True, gsc_client=gsc_client, gsc_property=gsc_property)
     print(f"  month_prior   ({windows['month_prior']['label']})...")
-    month_prior = fetch_window(client, website_id, windows["month_prior"], full=False)
+    month_prior = fetch_window(client, website_id, windows["month_prior"], full=False, gsc_client=gsc_client, gsc_property=gsc_property)
 
     snap_date = ref.strftime("%Y-%m-%d")
     snapshot = {

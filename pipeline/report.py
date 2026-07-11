@@ -77,6 +77,107 @@ def format_pp_delta(cur, prior):
     return f"{sign}{diff:.1f}pp"
 
 
+# ── GSC (search-performance) formatting ──────────────────────────────────────
+def fmt_pos(p):
+    """Average SERP position. Lower is better; 1 = top of page 1, ~10 = bottom of p1."""
+    return f"{p:.1f}" if p else "—"
+
+
+def fmt_ctr(ctr):
+    return f"{ctr * 100:.2f}%" if ctr is not None else "—"
+
+
+def _pct(ctr):
+    return ctr * 100 if ctr is not None else None
+
+
+def format_position_delta(cur, prior):
+    """Position delta where a DROP in the number is an improvement in ranking."""
+    if cur is None or prior is None:
+        return "—"
+    diff = round(cur - prior, 1)
+    if diff == 0:
+        return "±0.0"
+    return f"{diff:.1f} (better)" if diff < 0 else f"+{diff:.1f} (worse)"
+
+
+def render_gsc_section(wc, wp, mc, mp):
+    """Search Console section: summary deltas, top queries, ranking opportunities, top pages."""
+    def gsc(w):
+        return w.get("gsc") or {}
+
+    if not gsc(wc) and not gsc(mc):
+        return [
+            "## Search Performance (Google Search Console)", "",
+            "*(GSC not connected for this site — see `GSC-SETUP.md`)*", "",
+        ]
+
+    def tot(w):
+        return gsc(w).get("totals") or {}
+
+    wct, wpt, mct, mpt = tot(wc), tot(wp), tot(mc), tot(mp)
+
+    L = [
+        "## Search Performance (Google Search Console)", "",
+        "| Metric | This Week | vs Last Week | This Month | vs Last Month |",
+        "|--------|-----------|--------------|------------|---------------|",
+        f"| Clicks | {wct.get('clicks',0):,} | {format_delta(wct.get('clicks',0), wpt.get('clicks',0))} | {mct.get('clicks',0):,} | {format_delta(mct.get('clicks',0), mpt.get('clicks',0))} |",
+        f"| Impressions | {wct.get('impressions',0):,} | {format_delta(wct.get('impressions',0), wpt.get('impressions',0))} | {mct.get('impressions',0):,} | {format_delta(mct.get('impressions',0), mpt.get('impressions',0))} |",
+        f"| CTR | {fmt_ctr(wct.get('ctr'))} | {format_pp_delta(_pct(wct.get('ctr')), _pct(wpt.get('ctr')))} | {fmt_ctr(mct.get('ctr'))} | {format_pp_delta(_pct(mct.get('ctr')), _pct(mpt.get('ctr')))} |",
+        f"| Avg Position | {fmt_pos(wct.get('position'))} | {format_position_delta(wct.get('position'), wpt.get('position'))} | {fmt_pos(mct.get('position'))} | {format_position_delta(mct.get('position'), mpt.get('position'))} |",
+        "",
+        "*Position: lower is better (1 = top of page 1, ~10 = bottom of page 1). \"better/worse\" = ranking direction, not the raw number.*",
+        "",
+    ]
+
+    queries = sorted(gsc(mc).get("query", []), key=lambda r: r["impressions"], reverse=True)
+
+    L += [
+        "### Top Queries (This Month)",
+        "| Query | Impressions | Clicks | Avg Position |",
+        "|-------|-------------|--------|--------------|",
+    ]
+    for r in queries[:15]:
+        L.append(f"| {r['query']} | {r['impressions']:,} | {r['clicks']:,} | {fmt_pos(r['position'])} |")
+    if not queries:
+        L.append("| *(no query data yet — GSC needs a few days)* | | | |")
+    L.append("")
+
+    # Opportunities: queries earning impressions but stuck on page 2+ (few/no clicks)
+    opps = sorted(
+        [r for r in queries if r["position"] and r["position"] > 10 and r["impressions"] >= 3],
+        key=lambda r: r["impressions"], reverse=True,
+    )
+    L += ["### Opportunities — seen but not ranking (position > 10, ≥3 impressions)", ""]
+    if opps:
+        L += [
+            "You appear for these searches but rank on page 2+, so they earn few/no clicks. "
+            "Highest impressions = biggest upside from a content/relevance push.",
+            "",
+            "| Query | Impressions | Avg Position |",
+            "|-------|-------------|--------------|",
+        ]
+        for r in opps[:15]:
+            L.append(f"| {r['query']} | {r['impressions']:,} | {fmt_pos(r['position'])} |")
+    else:
+        L.append("*(none flagged this window)*")
+    L.append("")
+
+    pages = sorted(gsc(mc).get("page", []), key=lambda r: (r["clicks"], r["impressions"]), reverse=True)
+    L += [
+        "### Top Pages by Search (This Month)",
+        "| Page | Clicks | Impressions | CTR | Avg Position |",
+        "|------|--------|-------------|-----|--------------|",
+    ]
+    for r in pages[:10]:
+        L.append(f"| `{r['page']}` | {r['clicks']:,} | {r['impressions']:,} | {fmt_ctr(r['ctr'])} | {fmt_pos(r['position'])} |")
+    if not pages:
+        L.append("| *(no page data yet)* | | | | |")
+    L.append("")
+
+    return L
+
+
 def bounce_rate(stats):
     v = stats.get("visits", 0)
     return round(stats.get("bounces", 0) / v * 100, 1) if v else None
@@ -244,6 +345,9 @@ def render_report(snapshot, events):
     if not pages_mc:
         L.append("*(no data)*")
     L.append("")
+
+    # ── Search Performance (Google Search Console) ────────────────────────────
+    L += render_gsc_section(wc, wp, mc, mp)
 
     # ── Social Media Impact ───────────────────────────────────────────────────
     mc_social_refs = {e["name"]: e["count"] for e in mc_refs if classify_referrer(e["name"]) == "social"}

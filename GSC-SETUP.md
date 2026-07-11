@@ -17,10 +17,16 @@ account, and nothing to add inside Search Console.
    - APIs & Services → Library → **"Google Search Console API"** → **Enable**.
 
 2. **OAuth consent screen**
-   - APIs & Services → OAuth consent screen.
-   - User type: **Internal** (available because you're in an org). Internal apps
-     avoid the 7-day "Testing" refresh-token expiry, so the token stays valid.
-   - App name + your email; Save. (No scopes/verification needed for Internal.)
+   - APIs & Services → OAuth consent screen (new UI: "Google Auth Platform → Audience").
+   - **User type: External.** ⚠️ Consumer Gmail accounts (e.g. `hornerluke3@gmail.com`)
+     must use External, even if a Cloud org (e.g. `hornerluke3-org`) shows up. A
+     consumer identity *owns* the org resource but isn't a *managed member* of it, so
+     "Internal" rejects your own login with "…can only be used within its organization."
+   - Add your Google account under **Test users**.
+   - **Publishing status → Publish app → In production.** Required: an External app left
+     in *Testing* expires its refresh token every 7 days; published keeps it alive.
+   - On first auth you'll see an "unverified app" warning (sensitive scope, not
+     Google-reviewed) — click **Advanced → Go to … (unsafe)**. Safe for your own account.
 
 3. **Create the OAuth client**
    - APIs & Services → Credentials → *Create credentials* → *OAuth client ID*.
