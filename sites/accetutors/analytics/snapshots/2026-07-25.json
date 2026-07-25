@@ -1,0 +1,1594 @@
+{
+  "snapshot_date": "2026-07-25",
+  "site": "accetutors",
+  "domain": "accetutors.co.za",
+  "website_id": "6c7e46f6-fba8-40d3-80fa-79a00cedad07",
+  "captured_at": "2026-07-25T20:13:18.384345+00:00",
+  "is_baseline": false,
+  "windows": {
+    "week_current": {
+      "label": "2026-07-18 \u2013 2026-07-25",
+      "start_date": "2026-07-18",
+      "end_date": "2026-07-25",
+      "start_ms": 1784405598384,
+      "end_ms": 1785010398384,
+      "stats": {
+        "pageviews": 56,
+        "visitors": 21,
+        "visits": 28,
+        "bounces": 21,
+        "totaltime": 5023,
+        "comparison": {
+          "pageviews": 217,
+          "visitors": 15,
+          "visits": 27,
+          "bounces": 18,
+          "totaltime": 10372
+        }
+      },
+      "pageviews_daily": [
+        {
+          "date": "2026-07-18",
+          "count": 3
+        },
+        {
+          "date": "2026-07-19",
+          "count": 3
+        },
+        {
+          "date": "2026-07-20",
+          "count": 5
+        },
+        {
+          "date": "2026-07-21",
+          "count": 3
+        },
+        {
+          "date": "2026-07-22",
+          "count": 11
+        },
+        {
+          "date": "2026-07-23",
+          "count": 3
+        },
+        {
+          "date": "2026-07-24",
+          "count": 1
+        },
+        {
+          "date": "2026-07-25",
+          "count": 27
+        }
+      ],
+      "metrics": {
+        "referrer": [
+          {
+            "name": "google.com",
+            "count": 6
+          },
+          {
+            "name": "l.instagram.com",
+            "count": 3
+          }
+        ],
+        "path": [
+          {
+            "name": "/",
+            "count": 17
+          },
+          {
+            "name": "/guides",
+            "count": 6
+          },
+          {
+            "name": "/#pricing",
+            "count": 2
+          },
+          {
+            "name": "/subjects",
+            "count": 2
+          },
+          {
+            "name": "/accounting-tutor",
+            "count": 1
+          },
+          {
+            "name": "/contact",
+            "count": 1
+          },
+          {
+            "name": "/cta-tutor",
+            "count": 1
+          },
+          {
+            "name": "/group-classes",
+            "count": 1
+          },
+          {
+            "name": "/#about",
+            "count": 1
+          },
+          {
+            "name": "/guides/groups",
+            "count": 1
+          },
+          {
+            "name": "/guides/ifrs-15",
+            "count": 1
+          },
+          {
+            "name": "/guides/ifrs-15/part-1",
+            "count": 1
+          },
+          {
+            "name": "/how-it-works",
+            "count": 1
+          },
+          {
+            "name": "/pricing",
+            "count": 1
+          },
+          {
+            "name": "/sitemaps.xml",
+            "count": 1
+          },
+          {
+            "name": "/#services",
+            "count": 1
+          }
+        ],
+        "query": [
+          {
+            "name": "",
+            "count": 16
+          },
+          {
+            "name": "utm_source=chatgpt.com",
+            "count": 3
+          },
+          {
+            "name": "utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAcGRvZgJleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadib2TSUe6lvAz7-5Xk-ZtJR3MOkzDCMiPgDl_qG6o2gkEw6ryhkdhHvhMTGw_aem_CQAgN84lg8SpKslH21GD2Q",
+            "count": 2
+          },
+          {
+            "name": "utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAcGRvZgJleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadsbQVqBPqAKda4wDR6K8PyTNPi0rG9gbIfLxWqNnPCXUWqosfkZfQBKBaaEg_aem_akjZ3iSatA-64vPtSKRmBg",
+            "count": 1
+          },
+          {
+            "name": "utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAcGRvZgJleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAaet_vZv-Rl_IgFWR5mIKaDSSk9pCDcsQRPk6xP1vJxC4x8USuk7nsEZ0YQ86w_aem_Gi9YEsGX5Y6_dtScjM5CnQ",
+            "count": 1
+          }
+        ],
+        "device": [
+          {
+            "name": "mobile",
+            "count": 14
+          },
+          {
+            "name": "laptop",
+            "count": 6
+          },
+          {
+            "name": "desktop",
+            "count": 1
+          }
+        ],
+        "country": [
+          {
+            "name": "ZA",
+            "count": 17
+          },
+          {
+            "name": "US",
+            "count": 2
+          },
+          {
+            "name": "DE",
+            "count": 1
+          },
+          {
+            "name": "IN",
+            "count": 1
+          }
+        ]
+      },
+      "gsc": {
+        "property": "sc-domain:accetutors.co.za",
+        "totals": {
+          "clicks": 5,
+          "impressions": 90,
+          "ctr": 0.0556,
+          "position": 8.9
+        },
+        "query": [
+          {
+            "query": "tax tutor",
+            "clicks": 1,
+            "impressions": 2,
+            "ctr": 0.5,
+            "position": 12
+          },
+          {
+            "query": "acca classes near me",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 56
+          },
+          {
+            "query": "acca tuition providers",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 79
+          },
+          {
+            "query": "acce",
+            "clicks": 0,
+            "impressions": 38,
+            "ctr": 0,
+            "position": 4.0
+          },
+          {
+            "query": "acce,",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 5
+          },
+          {
+            "query": "accounting tutor",
+            "clicks": 0,
+            "impressions": 5,
+            "ctr": 0,
+            "position": 35.6
+          },
+          {
+            "query": "accscihq",
+            "clicks": 0,
+            "impressions": 2,
+            "ctr": 0,
+            "position": 18
+          },
+          {
+            "query": "ca studies",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 1
+          },
+          {
+            "query": "ca study",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 11
+          },
+          {
+            "query": "cta past papers",
+            "clicks": 0,
+            "impressions": 3,
+            "ctr": 0,
+            "position": 7.3
+          },
+          {
+            "query": "cta support",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 8
+          },
+          {
+            "query": "cta tutors",
+            "clicks": 0,
+            "impressions": 2,
+            "ctr": 0,
+            "position": 3
+          },
+          {
+            "query": "study ca",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 1
+          }
+        ],
+        "page": [
+          {
+            "page": "https://accetutors.co.za/",
+            "clicks": 3,
+            "impressions": 82,
+            "ctr": 0.0366,
+            "position": 8.9
+          },
+          {
+            "page": "https://accetutors.co.za/guides",
+            "clicks": 2,
+            "impressions": 9,
+            "ctr": 0.2222,
+            "position": 7.9
+          }
+        ],
+        "device": [
+          {
+            "device": "MOBILE",
+            "clicks": 5,
+            "impressions": 68,
+            "ctr": 0.0735,
+            "position": 7.0
+          },
+          {
+            "device": "DESKTOP",
+            "clicks": 0,
+            "impressions": 21,
+            "ctr": 0,
+            "position": 15.6
+          },
+          {
+            "device": "TABLET",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 3
+          }
+        ],
+        "country": [
+          {
+            "country": "zaf",
+            "clicks": 5,
+            "impressions": 86,
+            "ctr": 0.0581,
+            "position": 8.6
+          },
+          {
+            "country": "irl",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 1
+          },
+          {
+            "country": "nam",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 2
+          },
+          {
+            "country": "usa",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 30
+          },
+          {
+            "country": "vnm",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 33
+          }
+        ]
+      }
+    },
+    "week_prior": {
+      "label": "2026-07-11 \u2013 2026-07-18",
+      "start_date": "2026-07-11",
+      "end_date": "2026-07-18",
+      "start_ms": 1783800798384,
+      "end_ms": 1784405598384,
+      "stats": {
+        "pageviews": 217,
+        "visitors": 15,
+        "visits": 27,
+        "bounces": 18,
+        "totaltime": 10372,
+        "comparison": {
+          "pageviews": 101,
+          "visitors": 9,
+          "visits": 24,
+          "bounces": 13,
+          "totaltime": 8008
+        }
+      },
+      "pageviews_daily": [],
+      "metrics": {
+        "referrer": [
+          {
+            "name": "google.com",
+            "count": 9
+          },
+          {
+            "name": "l.instagram.com",
+            "count": 5
+          }
+        ],
+        "path": [],
+        "query": [],
+        "device": [],
+        "country": []
+      },
+      "gsc": {
+        "property": "sc-domain:accetutors.co.za",
+        "totals": {
+          "clicks": 9,
+          "impressions": 103,
+          "ctr": 0.0874,
+          "position": 12.4
+        },
+        "query": [
+          {
+            "query": "cta tutors",
+            "clicks": 2,
+            "impressions": 3,
+            "ctr": 0.6667,
+            "position": 21
+          },
+          {
+            "query": "acca classes",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 66
+          },
+          {
+            "query": "acca classes near me",
+            "clicks": 0,
+            "impressions": 3,
+            "ctr": 0,
+            "position": 55.3
+          },
+          {
+            "query": "acca near me",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 59
+          },
+          {
+            "query": "acca tuition providers",
+            "clicks": 0,
+            "impressions": 4,
+            "ctr": 0,
+            "position": 78.8
+          },
+          {
+            "query": "acce",
+            "clicks": 0,
+            "impressions": 50,
+            "ctr": 0,
+            "position": 4.1
+          },
+          {
+            "query": "accounting tutor",
+            "clicks": 0,
+            "impressions": 3,
+            "ctr": 0,
+            "position": 36.7
+          },
+          {
+            "query": "accscihq",
+            "clicks": 0,
+            "impressions": 2,
+            "ctr": 0,
+            "position": 18
+          },
+          {
+            "query": "acted tutors",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 10
+          },
+          {
+            "query": "ca studies",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 1
+          },
+          {
+            "query": "cta accountants",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 43
+          },
+          {
+            "query": "cta classes",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 11
+          },
+          {
+            "query": "cta support",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 6
+          }
+        ],
+        "page": [
+          {
+            "page": "https://accetutors.co.za/",
+            "clicks": 9,
+            "impressions": 97,
+            "ctr": 0.0928,
+            "position": 12.4
+          },
+          {
+            "page": "https://accetutors.co.za/guides",
+            "clicks": 0,
+            "impressions": 6,
+            "ctr": 0,
+            "position": 13.2
+          }
+        ],
+        "device": [
+          {
+            "device": "DESKTOP",
+            "clicks": 7,
+            "impressions": 30,
+            "ctr": 0.2333,
+            "position": 14.6
+          },
+          {
+            "device": "MOBILE",
+            "clicks": 2,
+            "impressions": 73,
+            "ctr": 0.0274,
+            "position": 11.5
+          }
+        ],
+        "country": [
+          {
+            "country": "zaf",
+            "clicks": 9,
+            "impressions": 99,
+            "ctr": 0.0909,
+            "position": 12.0
+          },
+          {
+            "country": "gbr",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 60
+          },
+          {
+            "country": "lbn",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 9
+          },
+          {
+            "country": "nga",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 8
+          },
+          {
+            "country": "phl",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 9
+          }
+        ]
+      }
+    },
+    "month_current": {
+      "label": "2026-06-25 \u2013 2026-07-25",
+      "start_date": "2026-06-25",
+      "end_date": "2026-07-25",
+      "start_ms": 1782418398384,
+      "end_ms": 1785010398384,
+      "stats": {
+        "pageviews": 384,
+        "visitors": 50,
+        "visits": 87,
+        "bounces": 60,
+        "totaltime": 23960,
+        "comparison": {
+          "pageviews": 87,
+          "visitors": 42,
+          "visits": 50,
+          "bounces": 36,
+          "totaltime": 5873
+        }
+      },
+      "pageviews_daily": [
+        {
+          "date": "2026-06-28",
+          "count": 3
+        },
+        {
+          "date": "2026-06-29",
+          "count": 1
+        },
+        {
+          "date": "2026-06-30",
+          "count": 4
+        },
+        {
+          "date": "2026-07-03",
+          "count": 1
+        },
+        {
+          "date": "2026-07-04",
+          "count": 5
+        },
+        {
+          "date": "2026-07-05",
+          "count": 23
+        },
+        {
+          "date": "2026-07-06",
+          "count": 4
+        },
+        {
+          "date": "2026-07-07",
+          "count": 1
+        },
+        {
+          "date": "2026-07-08",
+          "count": 1
+        },
+        {
+          "date": "2026-07-09",
+          "count": 2
+        },
+        {
+          "date": "2026-07-10",
+          "count": 3
+        },
+        {
+          "date": "2026-07-11",
+          "count": 115
+        },
+        {
+          "date": "2026-07-12",
+          "count": 118
+        },
+        {
+          "date": "2026-07-13",
+          "count": 6
+        },
+        {
+          "date": "2026-07-14",
+          "count": 2
+        },
+        {
+          "date": "2026-07-15",
+          "count": 2
+        },
+        {
+          "date": "2026-07-16",
+          "count": 5
+        },
+        {
+          "date": "2026-07-17",
+          "count": 3
+        },
+        {
+          "date": "2026-07-18",
+          "count": 32
+        },
+        {
+          "date": "2026-07-19",
+          "count": 3
+        },
+        {
+          "date": "2026-07-20",
+          "count": 5
+        },
+        {
+          "date": "2026-07-21",
+          "count": 3
+        },
+        {
+          "date": "2026-07-22",
+          "count": 11
+        },
+        {
+          "date": "2026-07-23",
+          "count": 3
+        },
+        {
+          "date": "2026-07-24",
+          "count": 1
+        },
+        {
+          "date": "2026-07-25",
+          "count": 27
+        }
+      ],
+      "metrics": {
+        "referrer": [
+          {
+            "name": "google.com",
+            "count": 19
+          },
+          {
+            "name": "l.instagram.com",
+            "count": 10
+          },
+          {
+            "name": "facebook.com",
+            "count": 2
+          },
+          {
+            "name": "coolify.verterelabs.co.za",
+            "count": 1
+          }
+        ],
+        "path": [
+          {
+            "name": "/",
+            "count": 45
+          },
+          {
+            "name": "/guides",
+            "count": 9
+          },
+          {
+            "name": "/#services",
+            "count": 3
+          },
+          {
+            "name": "/#pricing",
+            "count": 3
+          },
+          {
+            "name": "/#contact",
+            "count": 3
+          },
+          {
+            "name": "/#about",
+            "count": 3
+          },
+          {
+            "name": "/guides/groups",
+            "count": 2
+          },
+          {
+            "name": "/cta-tutor",
+            "count": 2
+          },
+          {
+            "name": "/contact",
+            "count": 2
+          },
+          {
+            "name": "/subjects",
+            "count": 2
+          },
+          {
+            "name": "/how-it-works",
+            "count": 2
+          },
+          {
+            "name": "/guides/ifrs-15",
+            "count": 2
+          },
+          {
+            "name": "/pricing",
+            "count": 2
+          },
+          {
+            "name": "/guides/ifrs-16",
+            "count": 2
+          },
+          {
+            "name": "/group-classes",
+            "count": 1
+          },
+          {
+            "name": "/financial-management-tutor",
+            "count": 1
+          },
+          {
+            "name": "/about",
+            "count": 1
+          },
+          {
+            "name": "/guides/groups/part-4",
+            "count": 1
+          },
+          {
+            "name": "/auditing-tutor",
+            "count": 1
+          },
+          {
+            "name": "/guides/groups/part-3",
+            "count": 1
+          }
+        ],
+        "query": [
+          {
+            "name": "",
+            "count": 37
+          },
+          {
+            "name": "utm_source=chatgpt.com",
+            "count": 3
+          },
+          {
+            "name": "utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAcGRvZgJleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadib2TSUe6lvAz7-5Xk-ZtJR3MOkzDCMiPgDl_qG6o2gkEw6ryhkdhHvhMTGw_aem_CQAgN84lg8SpKslH21GD2Q",
+            "count": 2
+          },
+          {
+            "name": "fbclid=IwZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAEeTNEiQWVWEEbF6ghT7UUWnXtiLyrXXUjF4fVhNnolgP3VICB-lX0JZ_04Hnk_aem_nfdTeecdd7l3UOs7EV5R-w",
+            "count": 1
+          },
+          {
+            "name": "utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPNTY3MDY3MzQzMzUyNDI3AAGnAhdyINws8bV7O-Y08hcy5B1__Qiw-vSB6De_fBjRX_eX-Cc9iXP8X5c3tKA_aem_dDrqfp0m8ae4sFnS-8LvoA",
+            "count": 1
+          },
+          {
+            "name": "utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPNTY3MDY3MzQzMzUyNDI3AAGnJsZo6-PwUHcrlSqJG15TdiRibfHkLH1obJIbwXvieq1OXdBPgbx4VrRaLsw_aem_YrghRVJxO7PiAHch7zCcKg",
+            "count": 1
+          },
+          {
+            "name": "utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAcGRvZgJleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAacnErEj_Jripb13jCthHfZ5iNilXSdY_k_xe1sj4JiJIPFOojVDz7SqRFxFXg_aem_tXg0DXtyrPoFKBOH_MWMGA",
+            "count": 1
+          },
+          {
+            "name": "fbclid=IwZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAEe3-b2zUQC-nHOKR2Sd4vYnAKDhORGkcX6zN67zbPXDvhehbqJkXcmMGKWwsw_aem_8L8Pqm5s5NM_2UozVV38lg",
+            "count": 1
+          },
+          {
+            "name": "utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAcGRvZgJleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadp-C71SiBEdN59qZ6jIO-UH4RtKpU8xzF-HEaxGiFvofVbIomWjEwMcJzvNg_aem_xwqi0oS6Xs-qv9zavy5wqA",
+            "count": 1
+          },
+          {
+            "name": "utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAcGRvZgJleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadsbQVqBPqAKda4wDR6K8PyTNPi0rG9gbIfLxWqNnPCXUWqosfkZfQBKBaaEg_aem_akjZ3iSatA-64vPtSKRmBg",
+            "count": 1
+          },
+          {
+            "name": "utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAcGRvZgJleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAaetGZUzJS8NV-PATk3yQzmYa0I0Z-ffSQT0wmRkhnBhp3BBDM6-5olNFpKS_Q_aem_1lfuysPhN-xkETTcLYqGBw",
+            "count": 1
+          },
+          {
+            "name": "utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAcGRvZgJleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAaet_vZv-Rl_IgFWR5mIKaDSSk9pCDcsQRPk6xP1vJxC4x8USuk7nsEZ0YQ86w_aem_Gi9YEsGX5Y6_dtScjM5CnQ",
+            "count": 1
+          },
+          {
+            "name": "utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAcGRvZgJleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAafdPzvLcnSETSIC9GmWC9CsfSRk6td4ZIYo9kXj0I2-m_DeSiYBvQKXF1h8vg_aem__sAeCHmfCY4yjXUU_ykb8g",
+            "count": 1
+          },
+          {
+            "name": "utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAcGRvZgJleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAafrrfQVlYf_xNWrr4lc1aST9Fu57uxxnQI5dqxuyvmTtVvmrvwiHI5kiKf6Hg_aem_K2e0mOY65NCZyitI31HYOQ",
+            "count": 1
+          }
+        ],
+        "device": [
+          {
+            "name": "mobile",
+            "count": 29
+          },
+          {
+            "name": "laptop",
+            "count": 18
+          },
+          {
+            "name": "desktop",
+            "count": 3
+          }
+        ],
+        "country": [
+          {
+            "name": "ZA",
+            "count": 38
+          },
+          {
+            "name": "US",
+            "count": 6
+          },
+          {
+            "name": "DE",
+            "count": 2
+          },
+          {
+            "name": "SA",
+            "count": 1
+          },
+          {
+            "name": "PL",
+            "count": 1
+          },
+          {
+            "name": "IN",
+            "count": 1
+          },
+          {
+            "name": "AU",
+            "count": 1
+          }
+        ]
+      },
+      "gsc": {
+        "property": "sc-domain:accetutors.co.za",
+        "totals": {
+          "clicks": 18,
+          "impressions": 345,
+          "ctr": 0.0522,
+          "position": 15.6
+        },
+        "query": [
+          {
+            "query": "cta tutors",
+            "clicks": 2,
+            "impressions": 10,
+            "ctr": 0.2,
+            "position": 8.3
+          },
+          {
+            "query": "tax tutor",
+            "clicks": 1,
+            "impressions": 2,
+            "ctr": 0.5,
+            "position": 12
+          },
+          {
+            "query": "acca classes",
+            "clicks": 0,
+            "impressions": 2,
+            "ctr": 0,
+            "position": 66.5
+          },
+          {
+            "query": "acca classes near me",
+            "clicks": 0,
+            "impressions": 9,
+            "ctr": 0,
+            "position": 57.7
+          },
+          {
+            "query": "acca course provider south africa",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 83
+          },
+          {
+            "query": "acca near me",
+            "clicks": 0,
+            "impressions": 2,
+            "ctr": 0,
+            "position": 59.5
+          },
+          {
+            "query": "acca tuition providers",
+            "clicks": 0,
+            "impressions": 11,
+            "ctr": 0,
+            "position": 80.9
+          },
+          {
+            "query": "acce",
+            "clicks": 0,
+            "impressions": 126,
+            "ctr": 0,
+            "position": 4.2
+          },
+          {
+            "query": "acce a",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 1
+          },
+          {
+            "query": "acce,",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 5
+          },
+          {
+            "query": "accounting tutor",
+            "clicks": 0,
+            "impressions": 20,
+            "ctr": 0,
+            "position": 36.5
+          },
+          {
+            "query": "accounting tutoring",
+            "clicks": 0,
+            "impressions": 2,
+            "ctr": 0,
+            "position": 32.5
+          },
+          {
+            "query": "accounting tutors",
+            "clicks": 0,
+            "impressions": 6,
+            "ctr": 0,
+            "position": 33.3
+          },
+          {
+            "query": "accscihq",
+            "clicks": 0,
+            "impressions": 2,
+            "ctr": 0,
+            "position": 18
+          },
+          {
+            "query": "acted tutors",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 10
+          },
+          {
+            "query": "ca campus notes",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 33
+          },
+          {
+            "query": "ca studies",
+            "clicks": 0,
+            "impressions": 2,
+            "ctr": 0,
+            "position": 1
+          },
+          {
+            "query": "ca study",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 11
+          },
+          {
+            "query": "ca tuition near me",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 8
+          },
+          {
+            "query": "cta accountants",
+            "clicks": 0,
+            "impressions": 3,
+            "ctr": 0,
+            "position": 34.3
+          },
+          {
+            "query": "cta classes",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 11
+          },
+          {
+            "query": "cta past papers",
+            "clicks": 0,
+            "impressions": 3,
+            "ctr": 0,
+            "position": 7.3
+          },
+          {
+            "query": "cta support",
+            "clicks": 0,
+            "impressions": 2,
+            "ctr": 0,
+            "position": 7
+          },
+          {
+            "query": "finance tutor",
+            "clicks": 0,
+            "impressions": 2,
+            "ctr": 0,
+            "position": 22.5
+          },
+          {
+            "query": "financial accounting tutor",
+            "clicks": 0,
+            "impressions": 3,
+            "ctr": 0,
+            "position": 35.7
+          },
+          {
+            "query": "financial management tutor",
+            "clicks": 0,
+            "impressions": 12,
+            "ctr": 0,
+            "position": 27
+          },
+          {
+            "query": "financial management tutors",
+            "clicks": 0,
+            "impressions": 8,
+            "ctr": 0,
+            "position": 26.6
+          },
+          {
+            "query": "give more",
+            "clicks": 0,
+            "impressions": 2,
+            "ctr": 0,
+            "position": 7
+          },
+          {
+            "query": "study ca",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 1
+          },
+          {
+            "query": "tutor for accounting",
+            "clicks": 0,
+            "impressions": 3,
+            "ctr": 0,
+            "position": 38
+          },
+          {
+            "query": "tutoring accounting",
+            "clicks": 0,
+            "impressions": 3,
+            "ctr": 0,
+            "position": 36.7
+          }
+        ],
+        "page": [
+          {
+            "page": "https://accetutors.co.za/",
+            "clicks": 16,
+            "impressions": 325,
+            "ctr": 0.0492,
+            "position": 15.6
+          },
+          {
+            "page": "https://accetutors.co.za/guides",
+            "clicks": 2,
+            "impressions": 22,
+            "ctr": 0.0909,
+            "position": 14.3
+          }
+        ],
+        "device": [
+          {
+            "device": "DESKTOP",
+            "clicks": 9,
+            "impressions": 104,
+            "ctr": 0.0865,
+            "position": 19.9
+          },
+          {
+            "device": "MOBILE",
+            "clicks": 9,
+            "impressions": 240,
+            "ctr": 0.0375,
+            "position": 13.8
+          },
+          {
+            "device": "TABLET",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 3
+          }
+        ],
+        "country": [
+          {
+            "country": "zaf",
+            "clicks": 18,
+            "impressions": 327,
+            "ctr": 0.055,
+            "position": 15.6
+          },
+          {
+            "country": "bgd",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 31
+          },
+          {
+            "country": "deu",
+            "clicks": 0,
+            "impressions": 4,
+            "ctr": 0,
+            "position": 4.8
+          },
+          {
+            "country": "egy",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 41
+          },
+          {
+            "country": "gbr",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 60
+          },
+          {
+            "country": "irl",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 1
+          },
+          {
+            "country": "lbn",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 9
+          },
+          {
+            "country": "mar",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 23
+          },
+          {
+            "country": "nam",
+            "clicks": 0,
+            "impressions": 2,
+            "ctr": 0,
+            "position": 5.5
+          },
+          {
+            "country": "nga",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 8
+          },
+          {
+            "country": "nld",
+            "clicks": 0,
+            "impressions": 2,
+            "ctr": 0,
+            "position": 3
+          },
+          {
+            "country": "phl",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 9
+          },
+          {
+            "country": "usa",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 30
+          },
+          {
+            "country": "vnm",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 33
+          }
+        ]
+      }
+    },
+    "month_prior": {
+      "label": "2026-05-26 \u2013 2026-06-25",
+      "start_date": "2026-05-26",
+      "end_date": "2026-06-25",
+      "start_ms": 1779826398384,
+      "end_ms": 1782418398384,
+      "stats": {
+        "pageviews": 87,
+        "visitors": 42,
+        "visits": 50,
+        "bounces": 36,
+        "totaltime": 5873,
+        "comparison": {
+          "pageviews": 74,
+          "visitors": 40,
+          "visits": 45,
+          "bounces": 29,
+          "totaltime": 4721
+        }
+      },
+      "pageviews_daily": [],
+      "metrics": {
+        "referrer": [
+          {
+            "name": "google.com",
+            "count": 13
+          },
+          {
+            "name": "l.instagram.com",
+            "count": 9
+          },
+          {
+            "name": "facebook.com",
+            "count": 4
+          },
+          {
+            "name": "com.linkedin.android",
+            "count": 1
+          },
+          {
+            "name": "gemini.google.com",
+            "count": 1
+          }
+        ],
+        "path": [],
+        "query": [],
+        "device": [],
+        "country": []
+      },
+      "gsc": {
+        "property": "sc-domain:accetutors.co.za",
+        "totals": {
+          "clicks": 17,
+          "impressions": 287,
+          "ctr": 0.0592,
+          "position": 15.7
+        },
+        "query": [
+          {
+            "query": "cta tutors",
+            "clicks": 2,
+            "impressions": 10,
+            "ctr": 0.2,
+            "position": 4.7
+          },
+          {
+            "query": "acca classes near me",
+            "clicks": 0,
+            "impressions": 11,
+            "ctr": 0,
+            "position": 63.3
+          },
+          {
+            "query": "acca course provider south africa",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 78
+          },
+          {
+            "query": "acca tuition providers",
+            "clicks": 0,
+            "impressions": 9,
+            "ctr": 0,
+            "position": 83.1
+          },
+          {
+            "query": "acce",
+            "clicks": 0,
+            "impressions": 100,
+            "ctr": 0,
+            "position": 3
+          },
+          {
+            "query": "accounting study guide",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 76
+          },
+          {
+            "query": "accounting tutor",
+            "clicks": 0,
+            "impressions": 30,
+            "ctr": 0,
+            "position": 32.0
+          },
+          {
+            "query": "accounting tutoring",
+            "clicks": 0,
+            "impressions": 5,
+            "ctr": 0,
+            "position": 33.6
+          },
+          {
+            "query": "accounting tutors",
+            "clicks": 0,
+            "impressions": 6,
+            "ctr": 0,
+            "position": 30.8
+          },
+          {
+            "query": "accounting tutors near me",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 29
+          },
+          {
+            "query": "ca study guide",
+            "clicks": 0,
+            "impressions": 4,
+            "ctr": 0,
+            "position": 3.5
+          },
+          {
+            "query": "ca tutor",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 9
+          },
+          {
+            "query": "cta accountants",
+            "clicks": 0,
+            "impressions": 3,
+            "ctr": 0,
+            "position": 36.3
+          },
+          {
+            "query": "finance tutor",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 20
+          },
+          {
+            "query": "financial accounting tutor",
+            "clicks": 0,
+            "impressions": 2,
+            "ctr": 0,
+            "position": 41.5
+          },
+          {
+            "query": "financial management tutors",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 16
+          },
+          {
+            "query": "tutor for accounting",
+            "clicks": 0,
+            "impressions": 3,
+            "ctr": 0,
+            "position": 40.7
+          },
+          {
+            "query": "tutoring accounting",
+            "clicks": 0,
+            "impressions": 3,
+            "ctr": 0,
+            "position": 33.7
+          }
+        ],
+        "page": [
+          {
+            "page": "https://accetutors.co.za/",
+            "clicks": 16,
+            "impressions": 271,
+            "ctr": 0.059,
+            "position": 16.0
+          },
+          {
+            "page": "https://accetutors.co.za/guides",
+            "clicks": 1,
+            "impressions": 19,
+            "ctr": 0.0526,
+            "position": 9.4
+          }
+        ],
+        "device": [
+          {
+            "device": "MOBILE",
+            "clicks": 14,
+            "impressions": 181,
+            "ctr": 0.0773,
+            "position": 10.9
+          },
+          {
+            "device": "DESKTOP",
+            "clicks": 3,
+            "impressions": 106,
+            "ctr": 0.0283,
+            "position": 24.0
+          }
+        ],
+        "country": [
+          {
+            "country": "zaf",
+            "clicks": 16,
+            "impressions": 262,
+            "ctr": 0.0611,
+            "position": 15.8
+          },
+          {
+            "country": "are",
+            "clicks": 1,
+            "impressions": 5,
+            "ctr": 0.2,
+            "position": 2
+          },
+          {
+            "country": "deu",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 6
+          },
+          {
+            "country": "ind",
+            "clicks": 0,
+            "impressions": 2,
+            "ctr": 0,
+            "position": 25.5
+          },
+          {
+            "country": "isr",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 7
+          },
+          {
+            "country": "ita",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 7
+          },
+          {
+            "country": "kor",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 31
+          },
+          {
+            "country": "mex",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 33
+          },
+          {
+            "country": "nam",
+            "clicks": 0,
+            "impressions": 2,
+            "ctr": 0,
+            "position": 3.5
+          },
+          {
+            "country": "nld",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 6
+          },
+          {
+            "country": "phl",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 41
+          },
+          {
+            "country": "usa",
+            "clicks": 0,
+            "impressions": 8,
+            "ctr": 0,
+            "position": 21.2
+          },
+          {
+            "country": "uzb",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 23
+          }
+        ]
+      }
+    }
+  }
+}

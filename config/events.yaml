@@ -6,6 +6,12 @@
 # Sites: accetutors | verterelabs | all
 
 events:
+  - date: "2026-07-25"
+    site: "accetutors"
+    type: "seo"
+    title: "On-page SEO changes went live"
+    description: "Page architecture & keyword-brief SEO changes deployed. Marks the before/after line — all prior data is baseline (old site). Watch page-2 commercial terms (accounting tutor, financial management tutor), GSC impressions, and unique visitors over the next 2-4 weeks."
+
   # Uncomment and edit to log events:
 
   # - date: "2026-07-01"

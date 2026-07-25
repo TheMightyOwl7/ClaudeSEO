@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACCE Tutors — Analytics Report</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-800" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
+
+<!-- Header -->
+<header class="bg-white border-b border-slate-200">
+  <div class="max-w-6xl mx-auto px-8 py-6 flex justify-between items-center">
+    <div>
+      <h1 class="text-2xl font-bold text-slate-900">ACCE Tutors</h1>
+      <p class="text-slate-500 text-sm mt-0.5">Monthly Analytics &bull; 2026-06-25 – 2026-07-25</p>
+    </div>
+    <div class="text-right">
+      <div class="text-xs text-slate-400 uppercase tracking-wide">Prepared by</div>
+      <div class="font-semibold text-indigo-600">Vertere Labs</div>
+      <div class="text-xs text-slate-400">25 Jul 2026</div>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-8 py-8 space-y-6">
+
+  <!-- Section: Website -->
+  <div class="flex items-center gap-3">
+    <div class="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center">
+      <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+    </div>
+    <h2 class="text-lg font-semibold text-slate-700">Website Performance</h2>
+    <span class="text-sm text-slate-400">accetutors.co.za</span>
+  </div>
+
+  <!-- Metric cards -->
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <div class="bg-white rounded-xl border border-slate-200 p-5">
+      <div class="text-3xl font-bold text-slate-900">384</div>
+      <div class="text-slate-500 text-sm mt-1">Pageviews</div>
+      <div class="mt-2"><span class="text-emerald-600 text-xs font-medium">↑ +297 (+341% MoM)</span></div>
+    </div>
+    <div class="bg-white rounded-xl border border-slate-200 p-5">
+      <div class="text-3xl font-bold text-slate-900">50</div>
+      <div class="text-slate-500 text-sm mt-1">Unique Visitors</div>
+      <div class="mt-2"><span class="text-emerald-600 text-xs font-medium">↑ +8 (+19% MoM)</span></div>
+    </div>
+    <div class="bg-white rounded-xl border border-slate-200 p-5">
+      <div class="text-3xl font-bold text-slate-900">69.0%</div>
+      <div class="text-slate-500 text-sm mt-1">Bounce Rate</div>
+      <div class="mt-2"><span class="text-emerald-600 text-xs font-medium">↓ -3.0pp MoM</span></div>
+    </div>
+    <div class="bg-white rounded-xl border border-slate-200 p-5">
+      <div class="text-3xl font-bold text-slate-900">59.4%</div>
+      <div class="text-slate-500 text-sm mt-1">Organic Traffic</div>
+      <div class="mt-2"><span class="text-emerald-600 text-xs font-medium">↑ +9.4pp MoM</span></div>
+    </div>
+  </div>
+
+  <!-- Charts row -->
+  <div class="grid grid-cols-5 gap-6">
+    <!-- Channel donut (2 cols) -->
+    <div class="col-span-2 bg-white rounded-xl border border-slate-200 p-6">
+      <h3 class="font-semibold text-slate-700 mb-5">Traffic Sources</h3>
+      <div class="flex items-center gap-6">
+        <div style="width:140px;height:140px;flex-shrink:0">
+          <canvas id="channelChart"></canvas>
+        </div>
+        <div class="space-y-3 flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="w-2.5 h-2.5 rounded-full bg-indigo-500 flex-shrink-0"></div>
+              <span class="text-xs text-slate-600 truncate">Organic Search</span>
+            </div>
+            <div class="text-right flex-shrink-0">
+              <span class="text-xs font-semibold text-slate-800">19</span>
+              <span class="text-xs text-slate-400 ml-1">59%</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="w-2.5 h-2.5 rounded-full bg-pink-500 flex-shrink-0"></div>
+              <span class="text-xs text-slate-600 truncate">Social Media</span>
+            </div>
+            <div class="text-right flex-shrink-0">
+              <span class="text-xs font-semibold text-slate-800">12</span>
+              <span class="text-xs text-slate-400 ml-1">38%</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="w-2.5 h-2.5 rounded-full bg-amber-400 flex-shrink-0"></div>
+              <span class="text-xs text-slate-600 truncate">Referral</span>
+            </div>
+            <div class="text-right flex-shrink-0">
+              <span class="text-xs font-semibold text-slate-800">1</span>
+              <span class="text-xs text-slate-400 ml-1">3%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Daily traffic (3 cols) -->
+    <div class="col-span-3 bg-white rounded-xl border border-slate-200 p-6">
+      <h3 class="font-semibold text-slate-700 mb-5">Daily Traffic — This Month</h3>
+      <div style="height:140px">
+        <canvas id="trafficChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top pages + referrers row -->
+  <div class="grid grid-cols-2 gap-6">
+    <!-- Top pages -->
+    <div class="bg-white rounded-xl border border-slate-200 p-6">
+      <h3 class="font-semibold text-slate-700 mb-4">Top Pages</h3>
+      <div class="space-y-3">
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="text-sm text-slate-600 font-mono truncate" style="max-width:75%">/</span>
+            <span class="text-sm font-semibold text-slate-800">45</span>
+          </div>
+          <div class="h-1.5 rounded-full bg-slate-100 mt-1"><div class="h-1.5 rounded-full bg-indigo-500" style="width:100%"></div></div>
+        </div>
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="text-sm text-slate-600 font-mono truncate" style="max-width:75%">/guides</span>
+            <span class="text-sm font-semibold text-slate-800">9</span>
+          </div>
+          <div class="h-1.5 rounded-full bg-slate-100 mt-1"><div class="h-1.5 rounded-full bg-indigo-500" style="width:20%"></div></div>
+        </div>
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="text-sm text-slate-600 font-mono truncate" style="max-width:75%">/#services</span>
+            <span class="text-sm font-semibold text-slate-800">3</span>
+          </div>
+          <div class="h-1.5 rounded-full bg-slate-100 mt-1"><div class="h-1.5 rounded-full bg-indigo-500" style="width:7%"></div></div>
+        </div>
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="text-sm text-slate-600 font-mono truncate" style="max-width:75%">/#pricing</span>
+            <span class="text-sm font-semibold text-slate-800">3</span>
+          </div>
+          <div class="h-1.5 rounded-full bg-slate-100 mt-1"><div class="h-1.5 rounded-full bg-indigo-500" style="width:7%"></div></div>
+        </div>
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="text-sm text-slate-600 font-mono truncate" style="max-width:75%">/#contact</span>
+            <span class="text-sm font-semibold text-slate-800">3</span>
+          </div>
+          <div class="h-1.5 rounded-full bg-slate-100 mt-1"><div class="h-1.5 rounded-full bg-indigo-500" style="width:7%"></div></div>
+        </div>
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="text-sm text-slate-600 font-mono truncate" style="max-width:75%">/#about</span>
+            <span class="text-sm font-semibold text-slate-800">3</span>
+          </div>
+          <div class="h-1.5 rounded-full bg-slate-100 mt-1"><div class="h-1.5 rounded-full bg-indigo-500" style="width:7%"></div></div>
+        </div>
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="text-sm text-slate-600 font-mono truncate" style="max-width:75%">/guides/groups</span>
+            <span class="text-sm font-semibold text-slate-800">2</span>
+          </div>
+          <div class="h-1.5 rounded-full bg-slate-100 mt-1"><div class="h-1.5 rounded-full bg-indigo-500" style="width:4%"></div></div>
+        </div>
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="text-sm text-slate-600 font-mono truncate" style="max-width:75%">/cta-tutor</span>
+            <span class="text-sm font-semibold text-slate-800">2</span>
+          </div>
+          <div class="h-1.5 rounded-full bg-slate-100 mt-1"><div class="h-1.5 rounded-full bg-indigo-500" style="width:4%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top referrers -->
+    <div class="bg-white rounded-xl border border-slate-200 p-6">
+      <h3 class="font-semibold text-slate-700 mb-4">Top Referrers</h3>
+      <div class="space-y-3">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <div class="w-2 h-2 rounded-full bg-indigo-400 flex-shrink-0"></div>
+              <span class="text-sm text-slate-600 truncate">google.com</span>
+            </div>
+            <span class="text-sm font-semibold text-slate-800 flex-shrink-0">19</span>
+          </div>
+          <div class="h-1.5 rounded-full bg-slate-100 mt-1"><div class="h-1.5 rounded-full bg-indigo-400" style="width:100%"></div></div>
+        </div>
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <div class="w-2 h-2 rounded-full bg-pink-400 flex-shrink-0"></div>
+              <span class="text-sm text-slate-600 truncate">l.instagram.com</span>
+            </div>
+            <span class="text-sm font-semibold text-slate-800 flex-shrink-0">10</span>
+          </div>
+          <div class="h-1.5 rounded-full bg-slate-100 mt-1"><div class="h-1.5 rounded-full bg-pink-400" style="width:53%"></div></div>
+        </div>
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <div class="w-2 h-2 rounded-full bg-pink-400 flex-shrink-0"></div>
+              <span class="text-sm text-slate-600 truncate">facebook.com</span>
+            </div>
+            <span class="text-sm font-semibold text-slate-800 flex-shrink-0">2</span>
+          </div>
+          <div class="h-1.5 rounded-full bg-slate-100 mt-1"><div class="h-1.5 rounded-full bg-pink-400" style="width:11%"></div></div>
+        </div>
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <div class="w-2 h-2 rounded-full bg-amber-400 flex-shrink-0"></div>
+              <span class="text-sm text-slate-600 truncate">coolify.verterelabs.co.za</span>
+            </div>
+            <span class="text-sm font-semibold text-slate-800 flex-shrink-0">1</span>
+          </div>
+          <div class="h-1.5 rounded-full bg-slate-100 mt-1"><div class="h-1.5 rounded-full bg-amber-400" style="width:5%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UTM campaigns (shown only if data exists) -->
+  <div class="bg-white rounded-xl border border-slate-200 p-6">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="font-semibold text-slate-700">Campaign Tracking (UTM)</h3>
+      <span class="text-xs text-slate-400">This month</span>
+    </div>
+    <table class="w-full">
+      <thead><tr class="text-xs text-slate-400 uppercase tracking-wide">
+        <th class="text-left pb-2">Campaign</th><th class="text-left pb-2">Source</th>
+        <th class="text-left pb-2">Medium</th><th class="text-right pb-2">Visits</th>
+      </tr></thead>
+      <tbody>          <tr class="border-t border-slate-100"><td class="py-2 text-sm text-slate-700">ig</td><td class="py-2 text-sm text-slate-500">ig</td><td class="py-2 text-sm text-slate-500">social</td><td class="py-2 text-sm font-semibold text-slate-800 text-right">11</td></tr>
+          <tr class="border-t border-slate-100"><td class="py-2 text-sm text-slate-700">chatgpt.com</td><td class="py-2 text-sm text-slate-500">chatgpt.com</td><td class="py-2 text-sm text-slate-500">—</td><td class="py-2 text-sm font-semibold text-slate-800 text-right">3</td></tr></tbody>
+    </table>
+  </div>
+
+  <!-- Section: Search Performance (Google Search Console) -->
+  <div class="flex items-center gap-3 pt-2">
+    <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+      <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+    </div>
+    <h2 class="text-lg font-semibold text-slate-700">Search Performance <span class="text-sm font-normal text-slate-400">· Google Search Console</span></h2>
+  </div>
+
+  <div class="grid grid-cols-4 gap-6">
+    <div class="bg-white rounded-xl border border-slate-200 p-6">
+      <p class="text-xs font-medium text-slate-500 uppercase tracking-wide">Search Clicks</p>
+      <p class="text-3xl font-bold text-slate-800 mt-1">18</p>
+      <span class="text-emerald-600 text-xs font-medium">↑ +1 (+6% MoM)</span>
+    </div>
+    <div class="bg-white rounded-xl border border-slate-200 p-6">
+      <p class="text-xs font-medium text-slate-500 uppercase tracking-wide">Impressions</p>
+      <p class="text-3xl font-bold text-slate-800 mt-1">345</p>
+      <span class="text-emerald-600 text-xs font-medium">↑ +58 (+20% MoM)</span>
+    </div>
+    <div class="bg-white rounded-xl border border-slate-200 p-6">
+      <p class="text-xs font-medium text-slate-500 uppercase tracking-wide">Avg CTR</p>
+      <p class="text-3xl font-bold text-slate-800 mt-1">5.22%</p>
+      <span class="text-red-500 text-xs font-medium">↓ -0.7pp MoM</span>
+    </div>
+    <div class="bg-white rounded-xl border border-slate-200 p-6">
+      <p class="text-xs font-medium text-slate-500 uppercase tracking-wide">Avg Position</p>
+      <p class="text-3xl font-bold text-slate-800 mt-1">15.6</p>
+      <span class="text-emerald-600 text-xs font-medium">↓ -0.1 pos MoM</span>
+    </div>
+  </div>
+  <p class="text-xs text-slate-400 -mt-2">Position: lower is better (1 = top of page 1, ~10 = bottom of page 1). Deltas are month-over-month.</p>
+
+  <div class="grid grid-cols-2 gap-6">
+    <div class="bg-white rounded-xl border border-slate-200 p-6">
+      <h3 class="font-semibold text-slate-700 mb-3">Top Queries</h3>
+      <table class="w-full text-sm"><thead><tr class="text-xs text-slate-400 uppercase tracking-wide border-b border-slate-200">
+        <th class="text-left font-medium pb-2">Query</th><th class="text-right font-medium pb-2 px-2">Impr.</th><th class="text-right font-medium pb-2 px-2">Clicks</th><th class="text-right font-medium pb-2">Pos.</th>
+      </tr></thead><tbody><tr class="border-b border-slate-100"><td class="py-2 pr-3 text-slate-700">acce</td><td class="py-2 px-2 text-right tabular-nums">126</td><td class="py-2 px-2 text-right tabular-nums">0</td><td class="py-2 pl-2 text-right tabular-nums">4.2</td></tr><tr class="border-b border-slate-100"><td class="py-2 pr-3 text-slate-700">accounting tutor</td><td class="py-2 px-2 text-right tabular-nums">20</td><td class="py-2 px-2 text-right tabular-nums">0</td><td class="py-2 pl-2 text-right tabular-nums">36.5</td></tr><tr class="border-b border-slate-100"><td class="py-2 pr-3 text-slate-700">financial management tutor</td><td class="py-2 px-2 text-right tabular-nums">12</td><td class="py-2 px-2 text-right tabular-nums">0</td><td class="py-2 pl-2 text-right tabular-nums">27.0</td></tr><tr class="border-b border-slate-100"><td class="py-2 pr-3 text-slate-700">acca tuition providers</td><td class="py-2 px-2 text-right tabular-nums">11</td><td class="py-2 px-2 text-right tabular-nums">0</td><td class="py-2 pl-2 text-right tabular-nums">80.9</td></tr><tr class="border-b border-slate-100"><td class="py-2 pr-3 text-slate-700">cta tutors</td><td class="py-2 px-2 text-right tabular-nums">10</td><td class="py-2 px-2 text-right tabular-nums">2</td><td class="py-2 pl-2 text-right tabular-nums">8.3</td></tr><tr class="border-b border-slate-100"><td class="py-2 pr-3 text-slate-700">acca classes near me</td><td class="py-2 px-2 text-right tabular-nums">9</td><td class="py-2 px-2 text-right tabular-nums">0</td><td class="py-2 pl-2 text-right tabular-nums">57.7</td></tr><tr class="border-b border-slate-100"><td class="py-2 pr-3 text-slate-700">financial management tutors</td><td class="py-2 px-2 text-right tabular-nums">8</td><td class="py-2 px-2 text-right tabular-nums">0</td><td class="py-2 pl-2 text-right tabular-nums">26.6</td></tr><tr class="border-b border-slate-100"><td class="py-2 pr-3 text-slate-700">accounting tutors</td><td class="py-2 px-2 text-right tabular-nums">6</td><td class="py-2 px-2 text-right tabular-nums">0</td><td class="py-2 pl-2 text-right tabular-nums">33.3</td></tr><tr class="border-b border-slate-100"><td class="py-2 pr-3 text-slate-700">cta accountants</td><td class="py-2 px-2 text-right tabular-nums">3</td><td class="py-2 px-2 text-right tabular-nums">0</td><td class="py-2 pl-2 text-right tabular-nums">34.3</td></tr><tr class="border-b border-slate-100"><td class="py-2 pr-3 text-slate-700">cta past papers</td><td class="py-2 px-2 text-right tabular-nums">3</td><td class="py-2 px-2 text-right tabular-nums">0</td><td class="py-2 pl-2 text-right tabular-nums">7.3</td></tr><tr class="border-b border-slate-100"><td class="py-2 pr-3 text-slate-700">financial accounting tutor</td><td class="py-2 px-2 text-right tabular-nums">3</td><td class="py-2 px-2 text-right tabular-nums">0</td><td class="py-2 pl-2 text-right tabular-nums">35.7</td></tr><tr class="border-b border-slate-100"><td class="py-2 pr-3 text-slate-700">tutor for accounting</td><td class="py-2 px-2 text-right tabular-nums">3</td><td class="py-2 px-2 text-right tabular-nums">0</td><td class="py-2 pl-2 text-right tabular-nums">38.0</td></tr></tbody></table>
+    </div>
+    <div class="bg-white rounded-xl border border-slate-200 p-6">
+      <h3 class="font-semibold text-slate-700 mb-1">Opportunities</h3>
+      <p class="text-xs text-slate-400 mb-3">Seen but ranking page 2+ (pos &gt; 10) — biggest upside from content.</p>
+      <table class="w-full text-sm"><thead><tr class="text-xs text-slate-400 uppercase tracking-wide border-b border-slate-200">
+        <th class="text-left font-medium pb-2">Query</th><th class="text-right font-medium pb-2 px-2">Impr.</th><th class="text-right font-medium pb-2">Pos.</th>
+      </tr></thead><tbody><tr class="border-b border-slate-100"><td class="py-2 pr-3 text-slate-700">accounting tutor</td><td class="py-2 px-2 text-right tabular-nums">20</td><td class="py-2 pl-2 text-right tabular-nums text-amber-600">36.5</td></tr><tr class="border-b border-slate-100"><td class="py-2 pr-3 text-slate-700">financial management tutor</td><td class="py-2 px-2 text-right tabular-nums">12</td><td class="py-2 pl-2 text-right tabular-nums text-amber-600">27.0</td></tr><tr class="border-b border-slate-100"><td class="py-2 pr-3 text-slate-700">acca tuition providers</td><td class="py-2 px-2 text-right tabular-nums">11</td><td class="py-2 pl-2 text-right tabular-nums text-amber-600">80.9</td></tr><tr class="border-b border-slate-100"><td class="py-2 pr-3 text-slate-700">acca classes near me</td><td class="py-2 px-2 text-right tabular-nums">9</td><td class="py-2 pl-2 text-right tabular-nums text-amber-600">57.7</td></tr><tr class="border-b border-slate-100"><td class="py-2 pr-3 text-slate-700">financial management tutors</td><td class="py-2 px-2 text-right tabular-nums">8</td><td class="py-2 pl-2 text-right tabular-nums text-amber-600">26.6</td></tr><tr class="border-b border-slate-100"><td class="py-2 pr-3 text-slate-700">accounting tutors</td><td class="py-2 px-2 text-right tabular-nums">6</td><td class="py-2 pl-2 text-right tabular-nums text-amber-600">33.3</td></tr><tr class="border-b border-slate-100"><td class="py-2 pr-3 text-slate-700">cta accountants</td><td class="py-2 px-2 text-right tabular-nums">3</td><td class="py-2 pl-2 text-right tabular-nums text-amber-600">34.3</td></tr><tr class="border-b border-slate-100"><td class="py-2 pr-3 text-slate-700">financial accounting tutor</td><td class="py-2 px-2 text-right tabular-nums">3</td><td class="py-2 pl-2 text-right tabular-nums text-amber-600">35.7</td></tr><tr class="border-b border-slate-100"><td class="py-2 pr-3 text-slate-700">tutor for accounting</td><td class="py-2 px-2 text-right tabular-nums">3</td><td class="py-2 pl-2 text-right tabular-nums text-amber-600">38.0</td></tr><tr class="border-b border-slate-100"><td class="py-2 pr-3 text-slate-700">tutoring accounting</td><td class="py-2 px-2 text-right tabular-nums">3</td><td class="py-2 pl-2 text-right tabular-nums text-amber-600">36.7</td></tr></tbody></table>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-xl border border-slate-200 p-6">
+    <h3 class="font-semibold text-slate-700 mb-3">Top Pages by Search</h3>
+    <table class="w-full text-sm"><thead><tr class="text-xs text-slate-400 uppercase tracking-wide border-b border-slate-200">
+      <th class="text-left font-medium pb-2">Page</th><th class="text-right font-medium pb-2 px-2">Clicks</th><th class="text-right font-medium pb-2 px-2">Impr.</th><th class="text-right font-medium pb-2 px-2">CTR</th><th class="text-right font-medium pb-2">Pos.</th>
+    </tr></thead><tbody><tr class="border-b border-slate-100"><td class="py-2 pr-3 text-slate-700 truncate max-w-xs">https://accetutors.co.za/</td><td class="py-2 px-2 text-right tabular-nums">16</td><td class="py-2 px-2 text-right tabular-nums">325</td><td class="py-2 px-2 text-right tabular-nums">4.92%</td><td class="py-2 pl-2 text-right tabular-nums">15.6</td></tr><tr class="border-b border-slate-100"><td class="py-2 pr-3 text-slate-700 truncate max-w-xs">https://accetutors.co.za/guides</td><td class="py-2 px-2 text-right tabular-nums">2</td><td class="py-2 px-2 text-right tabular-nums">22</td><td class="py-2 px-2 text-right tabular-nums">9.09%</td><td class="py-2 pl-2 text-right tabular-nums">14.3</td></tr></tbody></table>
+  </div>
+
+  <!-- Section: Social Media -->
+  <div class="flex items-center gap-3 pt-2">
+    <div class="w-8 h-8 bg-pink-100 rounded-lg flex items-center justify-center">
+      <svg class="w-4 h-4 text-pink-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+    </div>
+    <h2 class="text-lg font-semibold text-slate-700">Social Media</h2>
+  </div>
+
+  <!-- Social referral summary -->
+  <div class="bg-white rounded-xl border border-slate-200 p-5">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="font-semibold text-slate-700">Referral Traffic from Social</h3>
+      <span class="text-xs text-slate-400">via website analytics</span>
+    </div>
+    <div class="grid grid-cols-3 gap-4">
+      <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-lg">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center flex-shrink-0">
+          <span class="text-white text-xs font-bold">IG</span>
+        </div>
+        <div>
+          <div class="text-xl font-bold text-slate-900">10</div>
+          <div class="text-xs text-slate-500">Instagram visits</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-lg">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 to-blue-500 flex items-center justify-center flex-shrink-0">
+          <span class="text-white text-xs font-bold">f</span>
+        </div>
+        <div>
+          <div class="text-xl font-bold text-slate-900">2</div>
+          <div class="text-xs text-slate-500">Facebook visits</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-lg">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-700 to-blue-600 flex items-center justify-center flex-shrink-0">
+          <span class="text-white text-xs font-bold">in</span>
+        </div>
+        <div>
+          <div class="text-xl font-bold text-slate-900">0</div>
+          <div class="text-xs text-slate-500">LinkedIn visits</div>
+        </div>
+      </div>
+    </div>
+    <p class="text-xs text-slate-400 mt-4">Social media sent 12 visits to accetutors.co.za this month (38% of all referrals) — 10 from Instagram, 2 from Facebook. Connect platform APIs above to see post-level engagement data.</p>
+  </div>
+
+  <!-- Platform engagement cards (API-driven, placeholders for now) -->
+  <div class="grid grid-cols-3 gap-4">
+
+    <!-- Instagram -->
+    <div class="bg-white rounded-xl border border-slate-200 p-6">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)">
+            <span class="text-white text-xs font-bold">IG</span>
+          </div>
+          <span class="font-semibold text-slate-700">Instagram</span>
+        </div>
+<span class="text-xs px-2 py-0.5 bg-slate-100 text-slate-400 rounded-full">Not connected</span>
+      </div>
+      <div class="text-center py-6">
+        <div class="text-4xl mb-2 opacity-20">📊</div>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Connect your Instagram account<br>
+          to see reach, impressions,<br>
+          and post engagement here.
+        </p>
+      </div>
+    </div>
+
+    <!-- Facebook -->
+    <div class="bg-white rounded-xl border border-slate-200 p-6">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-lg bg-blue-600 flex items-center justify-center">
+            <span class="text-white text-xs font-bold">f</span>
+          </div>
+          <span class="font-semibold text-slate-700">Facebook</span>
+        </div>
+<span class="text-xs px-2 py-0.5 bg-slate-100 text-slate-400 rounded-full">Not connected</span>
+      </div>
+      <div class="text-center py-6">
+        <div class="text-4xl mb-2 opacity-20">📊</div>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Connect your Facebook account<br>
+          to see reach, impressions,<br>
+          and post engagement here.
+        </p>
+      </div>
+    </div>
+
+    <!-- LinkedIn -->
+    <div class="bg-white rounded-xl border border-slate-200 p-6">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-lg bg-blue-700 flex items-center justify-center">
+            <span class="text-white text-xs font-bold">in</span>
+          </div>
+          <span class="font-semibold text-slate-700">LinkedIn</span>
+        </div>
+<span class="text-xs px-2 py-0.5 bg-slate-100 text-slate-400 rounded-full">Not connected</span>
+      </div>
+      <div class="text-center py-6">
+        <div class="text-4xl mb-2 opacity-20">📊</div>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Connect your LinkedIn account<br>
+          to see reach, impressions,<br>
+          and post engagement here.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Section: Marketing Events -->
+  <div class="flex items-center gap-3 pt-2">
+    <div class="w-8 h-8 bg-amber-100 rounded-lg flex items-center justify-center">
+      <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+    </div>
+    <h2 class="text-lg font-semibold text-slate-700">Marketing Events</h2>
+  </div>
+  <div class="bg-white rounded-xl border border-slate-200 p-6">
+        <div class="flex items-start gap-4 py-3 border-b border-slate-100 last:border-0">
+          <div class="text-xs text-slate-400 w-20 flex-shrink-0 pt-0.5">2026-07-25</div>
+          <div class="flex-shrink-0"><span class="px-2 py-0.5 text-xs font-medium rounded-full bg-indigo-100 text-indigo-700">SEO</span></div>
+          <div class="min-w-0">
+            <p class="text-sm font-medium text-slate-700">On-page SEO changes went live</p>
+            <p class="text-xs text-slate-400 mt-0.5">Page architecture &amp; keyword-brief SEO changes deployed. Marks the before/after line — all prior data is baseline (old site). Watch page-2 commercial terms (accounting tutor, financial management tutor), GSC impressions, and unique visitors over the next 2-4 weeks.</p>
+          </div>
+        </div>
+  </div>
+
+  <!-- Section: Historical trend (shown only if 2+ snapshots) -->
+  <div class="flex items-center gap-3 pt-2">
+    <div class="w-8 h-8 bg-slate-100 rounded-lg flex items-center justify-center">
+      <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+    </div>
+    <h2 class="text-lg font-semibold text-slate-700">Historical Trend</h2>
+  </div>
+  <div class="bg-white rounded-xl border border-slate-200 p-6">
+        <div class="flex items-center gap-4 py-2 border-b border-slate-100 last:border-0 text-sm">
+          <span class="text-slate-400 w-24 flex-shrink-0">2026-06-28</span>
+          <span class="font-semibold text-slate-800 w-16">11 PVs</span>
+          <span class="text-slate-600 w-20">5 visitors</span>
+          <span class="text-indigo-600">75.0% organic</span>
+        </div>
+        <div class="flex items-center gap-4 py-2 border-b border-slate-100 last:border-0 text-sm">
+          <span class="text-slate-400 w-24 flex-shrink-0">2026-07-11</span>
+          <span class="font-semibold text-slate-800 w-16">41 PVs</span>
+          <span class="text-slate-600 w-20">10 visitors</span>
+          <span class="text-indigo-600">16.7% organic</span>
+        </div>
+        <div class="flex items-center gap-4 py-2 border-b border-slate-100 last:border-0 text-sm">
+          <span class="text-slate-400 w-24 flex-shrink-0">2026-07-18</span>
+          <span class="font-semibold text-slate-800 w-16">189 PVs</span>
+          <span class="text-slate-600 w-20">15 visitors</span>
+          <span class="text-indigo-600">64.3% organic</span>
+        </div>
+        <div class="flex items-center gap-4 py-2 border-b border-slate-100 last:border-0 text-sm">
+          <span class="text-slate-400 w-24 flex-shrink-0">2026-07-25</span>
+          <span class="font-semibold text-slate-800 w-16">56 PVs</span>
+          <span class="text-slate-600 w-20">21 visitors</span>
+          <span class="text-indigo-600">66.7% organic</span>
+        </div>
+  </div>
+
+</main>
+
+<!-- Footer -->
+<footer class="mt-12 border-t border-slate-200 bg-white">
+  <div class="max-w-6xl mx-auto px-8 py-5 flex justify-between items-center text-xs text-slate-400">
+    <span>accetutors.co.za &bull; 2026-06-25 – 2026-07-25</span>
+    <span>Vertere Labs Analytics &bull; 25 Jul 2026</span>
+  </div>
+</footer>
+
+<script>
+// Channel donut
+new Chart(document.getElementById('channelChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ["Organic", "Social", "Direct", "Referral"],
+    datasets: [{ data: [19, 12, 0, 1], backgroundColor: ['#6366f1','#ec4899','#94a3b8','#f59e0b'], borderWidth: 0, hoverOffset: 4 }]
+  },
+  options: { cutout: '68%', plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ' ' + ctx.label + ': ' + ctx.parsed } } } }
+});
+
+// Daily traffic
+new Chart(document.getElementById('trafficChart'), {
+  type: 'line',
+  data: {
+    labels: ["06-28", "06-29", "06-30", "07-03", "07-04", "07-05", "07-06", "07-07", "07-08", "07-09", "07-10", "07-11", "07-12", "07-13", "07-14", "07-15", "07-16", "07-17", "07-18", "07-19", "07-20", "07-21", "07-22", "07-23", "07-24", "07-25"],
+    datasets: [{ data: [3, 1, 4, 1, 5, 23, 4, 1, 1, 2, 3, 115, 118, 6, 2, 2, 5, 3, 32, 3, 5, 3, 11, 3, 1, 27], borderColor: '#6366f1', backgroundColor: 'rgba(99,102,241,0.07)', borderWidth: 2, fill: true, tension: 0.4, pointRadius: 0, pointHoverRadius: 4 }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { display: false }, ticks: { maxTicksLimit: 7, font: { size: 10 } } },
+      y: { grid: { color: '#f1f5f9' }, ticks: { font: { size: 10 } }, beginAtZero: true }
+    }
+  }
+});
+</script>
+</body>
+</html>
