@@ -1,0 +1,442 @@
+{
+  "snapshot_date": "2026-07-11",
+  "site": "moreromedia",
+  "domain": "moreromedia.co.za",
+  "website_id": "42c13126-e917-487f-be8c-bea380e8a9f3",
+  "captured_at": "2026-07-11T14:17:37.818088+00:00",
+  "is_baseline": true,
+  "windows": {
+    "week_current": {
+      "label": "2026-07-04 \u2013 2026-07-11",
+      "start_date": "2026-07-04",
+      "end_date": "2026-07-11",
+      "start_ms": 1783174657818,
+      "end_ms": 1783779457818,
+      "stats": {
+        "pageviews": 35,
+        "visitors": 6,
+        "visits": 8,
+        "bounces": 4,
+        "totaltime": 2204,
+        "comparison": {
+          "pageviews": 14,
+          "visitors": 4,
+          "visits": 4,
+          "bounces": 2,
+          "totaltime": 71
+        }
+      },
+      "pageviews_daily": [
+        {
+          "date": "2026-07-04",
+          "count": 14
+        },
+        {
+          "date": "2026-07-05",
+          "count": 14
+        },
+        {
+          "date": "2026-07-08",
+          "count": 5
+        },
+        {
+          "date": "2026-07-10",
+          "count": 1
+        },
+        {
+          "date": "2026-07-11",
+          "count": 1
+        }
+      ],
+      "metrics": {
+        "referrer": [
+          {
+            "name": "coolify.verterelabs.co.za",
+            "count": 1
+          }
+        ],
+        "path": [
+          {
+            "name": "/",
+            "count": 6
+          },
+          {
+            "name": "/work",
+            "count": 3
+          },
+          {
+            "name": "/about",
+            "count": 2
+          },
+          {
+            "name": "/contact",
+            "count": 2
+          },
+          {
+            "name": "/lifestyle",
+            "count": 2
+          },
+          {
+            "name": "/guides",
+            "count": 1
+          }
+        ],
+        "query": [
+          {
+            "name": "",
+            "count": 6
+          }
+        ],
+        "device": [
+          {
+            "name": "desktop",
+            "count": 2
+          },
+          {
+            "name": "laptop",
+            "count": 2
+          },
+          {
+            "name": "mobile",
+            "count": 2
+          }
+        ],
+        "country": [
+          {
+            "name": "ZA",
+            "count": 5
+          },
+          {
+            "name": "US",
+            "count": 1
+          }
+        ]
+      },
+      "gsc": {
+        "property": "sc-domain:moreromedia.co.za",
+        "totals": {
+          "clicks": 0,
+          "impressions": 0,
+          "ctr": 0,
+          "position": 0
+        },
+        "query": [],
+        "page": [],
+        "device": [],
+        "country": []
+      }
+    },
+    "week_prior": {
+      "label": "2026-06-27 \u2013 2026-07-04",
+      "start_date": "2026-06-27",
+      "end_date": "2026-07-04",
+      "start_ms": 1782569857818,
+      "end_ms": 1783174657818,
+      "stats": {
+        "pageviews": 14,
+        "visitors": 4,
+        "visits": 4,
+        "bounces": 2,
+        "totaltime": 71,
+        "comparison": {
+          "pageviews": 0,
+          "visitors": 0,
+          "visits": 0,
+          "bounces": 0,
+          "totaltime": 0
+        }
+      },
+      "pageviews_daily": [],
+      "metrics": {
+        "referrer": [],
+        "path": [],
+        "query": [],
+        "device": [],
+        "country": []
+      },
+      "gsc": {
+        "property": "sc-domain:moreromedia.co.za",
+        "totals": {
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 8
+        },
+        "query": [],
+        "page": [
+          {
+            "page": "https://moreromedia.co.za/lifestyle",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 8
+          }
+        ],
+        "device": [
+          {
+            "device": "DESKTOP",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 8
+          }
+        ],
+        "country": [
+          {
+            "country": "ita",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 8
+          }
+        ]
+      }
+    },
+    "month_current": {
+      "label": "2026-06-11 \u2013 2026-07-11",
+      "start_date": "2026-06-11",
+      "end_date": "2026-07-11",
+      "start_ms": 1781187457818,
+      "end_ms": 1783779457818,
+      "stats": {
+        "pageviews": 49,
+        "visitors": 8,
+        "visits": 12,
+        "bounces": 6,
+        "totaltime": 2275,
+        "comparison": {
+          "pageviews": 10,
+          "visitors": 10,
+          "visits": 10,
+          "bounces": 10,
+          "totaltime": 0
+        }
+      },
+      "pageviews_daily": [
+        {
+          "date": "2026-06-30",
+          "count": 1
+        },
+        {
+          "date": "2026-07-02",
+          "count": 13
+        },
+        {
+          "date": "2026-07-04",
+          "count": 14
+        },
+        {
+          "date": "2026-07-05",
+          "count": 14
+        },
+        {
+          "date": "2026-07-08",
+          "count": 5
+        },
+        {
+          "date": "2026-07-10",
+          "count": 1
+        },
+        {
+          "date": "2026-07-11",
+          "count": 1
+        }
+      ],
+      "metrics": {
+        "referrer": [
+          {
+            "name": "coolify.verterelabs.co.za",
+            "count": 1
+          }
+        ],
+        "path": [
+          {
+            "name": "/",
+            "count": 8
+          },
+          {
+            "name": "/work",
+            "count": 3
+          },
+          {
+            "name": "/about",
+            "count": 2
+          },
+          {
+            "name": "/contact",
+            "count": 2
+          },
+          {
+            "name": "/lifestyle",
+            "count": 2
+          },
+          {
+            "name": "/guides",
+            "count": 1
+          }
+        ],
+        "query": [
+          {
+            "name": "",
+            "count": 8
+          }
+        ],
+        "device": [
+          {
+            "name": "laptop",
+            "count": 4
+          },
+          {
+            "name": "desktop",
+            "count": 2
+          },
+          {
+            "name": "mobile",
+            "count": 2
+          }
+        ],
+        "country": [
+          {
+            "name": "ZA",
+            "count": 5
+          },
+          {
+            "name": "CA",
+            "count": 1
+          },
+          {
+            "name": "DE",
+            "count": 1
+          },
+          {
+            "name": "US",
+            "count": 1
+          }
+        ]
+      },
+      "gsc": {
+        "property": "sc-domain:moreromedia.co.za",
+        "totals": {
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 8
+        },
+        "query": [],
+        "page": [
+          {
+            "page": "https://moreromedia.co.za/lifestyle",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 8
+          }
+        ],
+        "device": [
+          {
+            "device": "DESKTOP",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 8
+          }
+        ],
+        "country": [
+          {
+            "country": "ita",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 8
+          }
+        ]
+      }
+    },
+    "month_prior": {
+      "label": "2026-05-12 \u2013 2026-06-11",
+      "start_date": "2026-05-12",
+      "end_date": "2026-06-11",
+      "start_ms": 1778595457818,
+      "end_ms": 1781187457818,
+      "stats": {
+        "pageviews": 10,
+        "visitors": 10,
+        "visits": 10,
+        "bounces": 10,
+        "totaltime": 0,
+        "comparison": {
+          "pageviews": 0,
+          "visitors": 0,
+          "visits": 0,
+          "bounces": 0,
+          "totaltime": 0
+        }
+      },
+      "pageviews_daily": [],
+      "metrics": {
+        "referrer": [
+          {
+            "name": "google.com",
+            "count": 1
+          }
+        ],
+        "path": [],
+        "query": [],
+        "device": [],
+        "country": []
+      },
+      "gsc": {
+        "property": "sc-domain:moreromedia.co.za",
+        "totals": {
+          "clicks": 1,
+          "impressions": 21,
+          "ctr": 0.0476,
+          "position": 2.5
+        },
+        "query": [
+          {
+            "query": "what does he shoot",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 1
+          },
+          {
+            "query": "yes update",
+            "clicks": 0,
+            "impressions": 1,
+            "ctr": 0,
+            "position": 1
+          }
+        ],
+        "page": [
+          {
+            "page": "https://moreromedia.co.za/",
+            "clicks": 1,
+            "impressions": 21,
+            "ctr": 0.0476,
+            "position": 2.5
+          }
+        ],
+        "device": [
+          {
+            "device": "MOBILE",
+            "clicks": 1,
+            "impressions": 21,
+            "ctr": 0.0476,
+            "position": 2.5
+          }
+        ],
+        "country": [
+          {
+            "country": "zaf",
+            "clicks": 1,
+            "impressions": 21,
+            "ctr": 0.0476,
+            "position": 2.5
+          }
+        ]
+      }
+    }
+  }
+}

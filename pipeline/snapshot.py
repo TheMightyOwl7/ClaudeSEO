@@ -13,6 +13,7 @@ except ImportError:  # google libs not installed — GSC layer stays optional
 SITES = {
     "accetutors": "accetutors.co.za",
     "verterelabs": "verterelabs.co.za",
+    "moreromedia": "moreromedia.co.za",
 }
 
 

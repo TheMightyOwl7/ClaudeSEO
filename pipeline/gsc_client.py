@@ -34,6 +34,7 @@ TOKEN_FILE = os.getenv("GSC_TOKEN_FILE") or os.path.join(paths.ROOT, "gsc-token.
 GSC_PROPERTIES = {
     "accetutors": "sc-domain:accetutors.co.za",
     "verterelabs": "sc-domain:verterelabs.co.za",
+    "moreromedia": "sc-domain:moreromedia.co.za",
 }
 
 

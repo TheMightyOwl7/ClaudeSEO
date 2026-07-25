@@ -16,11 +16,13 @@ from report import (
 SITES = {
     "accetutors": "accetutors.co.za",
     "verterelabs": "verterelabs.co.za",
+    "moreromedia": "moreromedia.co.za",
 }
 
 CLIENT_NAMES = {
     "accetutors": "ACCE Tutors",
     "verterelabs": "Vertere Labs",
+    "moreromedia": "Morero Media",
 }
 
 

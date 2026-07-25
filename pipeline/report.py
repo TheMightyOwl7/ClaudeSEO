@@ -15,6 +15,7 @@ except ImportError:
 SITES = {
     "accetutors": "accetutors.co.za",
     "verterelabs": "verterelabs.co.za",
+    "moreromedia": "moreromedia.co.za",
 }
 
 ORGANIC_PATTERNS = [

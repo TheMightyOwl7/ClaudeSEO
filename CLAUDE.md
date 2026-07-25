@@ -19,6 +19,7 @@ full mental model.
 |----------|-----|-----------|-------|
 | `accetutors`  | https://accetutors.co.za/  | ✅ yes | Tutoring client; local-intent business |
 | `verterelabs` | https://verterelabs.co.za/ | ❌ not yet | Vertere Labs company site |
+| `moreromedia` | https://moreromedia.co.za/ | ✅ yes | Juvane Moonsami photography; local + image-search intent; proof-of-value push |
 | `packx`       | (client)                   | ❌ no  | SF audit only + competitor benchmarks (Didget, FlexWeb) |
 
 ## Directory Structure
